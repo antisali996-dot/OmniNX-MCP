@@ -156,6 +156,22 @@ def release_cam_templates(tx: Tx):
                             )
 
 
+def rollback_created(tx: Tx, obj: Any) -> None:
+    """Explicitly delete a newly created CAM object when post-create config/verification fails.
+
+    Closing a read-only CAM template part inside ``release_cam_templates`` clears NX's undo
+    stack, so ``session.UndoToMark`` alone cannot remove the created object on failure.
+    """
+    if obj is None:
+        return
+    with contextlib.suppress(Exception):
+        um = tx.session.UpdateManager
+        mark = tx.session.SetUndoMark(tx.nx.Session.MarkVisibility.Invisible, "nx_mcp_cam_rollback")
+        um.ClearErrorList()
+        um.AddObjectsToDeleteList([obj])
+        um.DoUpdate(mark)
+
+
 def get_setup(tx: Tx, *, required: bool = True):
     """Return the work part's ``CAMSetup`` (or None when not required)."""
     part = tx.part

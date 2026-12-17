@@ -3,7 +3,7 @@
     "v2412": {
       "checks": 82,
       "nx_build": "2412.4001",
-      "recorded": "2026-12-17T14:25:01Z",
+      "recorded": "2026-12-17T15:13:27Z",
       "scenario": "acceptance/cam/milling.json",
       "scenario_sha256": "b0a3a8313230b9b4637d761e9c239d1dc43a97e5a9ae715d9b66cf7a7d9bca72",
       "source_sha256": "dab00a8fb1dc49c058d883b02ae27d4b63812635ee7adde405f4f7e6128135d9",
@@ -12,12 +12,12 @@
   },
   "nx_create_cam_group": {
     "v2412": {
-      "checks": 40,
+      "checks": 41,
       "nx_build": "2412.4001",
-      "recorded": "2026-12-17T14:25:42Z",
+      "recorded": "2026-12-17T15:14:06Z",
       "scenario": "acceptance/cam/turning.json",
-      "scenario_sha256": "3d56d7439be3edea6532c002136a19d93082fb76a49e2ac05ce9647fc8341861",
-      "source_sha256": "758420dd9ec115a3a79b244d90098bde98cd1d560e5b27fa228b9864f45ed6aa",
+      "scenario_sha256": "5094a1c63708c6a1c2d3ad1a0adbee682ba8dad8feef3c6e8a99e2a37248648f",
+      "source_sha256": "e1cfc3497fbeb643b1ebed9248a77d204bf98eafab611606602cc4ae5253afb3",
       "variants": [
         "avoidance",
         "mcs",
@@ -31,10 +31,10 @@
     "v2412": {
       "checks": 82,
       "nx_build": "2412.4001",
-      "recorded": "2026-12-17T14:25:01Z",
+      "recorded": "2026-12-17T15:13:27Z",
       "scenario": "acceptance/cam/milling.json",
       "scenario_sha256": "b0a3a8313230b9b4637d761e9c239d1dc43a97e5a9ae715d9b66cf7a7d9bca72",
-      "source_sha256": "b4c1f5bdc660b40882b73b2276a3005e86f272b01000e9de99d982106d373f63",
+      "source_sha256": "b5a01845c8e7d7c36753410fd0c95a6192b401abf1869f8ab734db38a5a21f9b",
       "variants": [
         "cavity",
         "contour_area",
@@ -50,7 +50,7 @@
     "v2412": {
       "checks": 82,
       "nx_build": "2412.4001",
-      "recorded": "2026-12-17T14:25:01Z",
+      "recorded": "2026-12-17T15:13:27Z",
       "scenario": "acceptance/cam/milling.json",
       "scenario_sha256": "b0a3a8313230b9b4637d761e9c239d1dc43a97e5a9ae715d9b66cf7a7d9bca72",
       "source_sha256": "9ae80f7963a1d0efabec7338553bda0abd1e5bf4bd59d6b01995938d80a01575",
@@ -59,12 +59,12 @@
   },
   "nx_create_cam_tool": {
     "v2412": {
-      "checks": 40,
+      "checks": 41,
       "nx_build": "2412.4001",
-      "recorded": "2026-12-17T14:25:42Z",
+      "recorded": "2026-12-17T15:14:06Z",
       "scenario": "acceptance/cam/turning.json",
-      "scenario_sha256": "3d56d7439be3edea6532c002136a19d93082fb76a49e2ac05ce9647fc8341861",
-      "source_sha256": "417e167504864d44d9e12202b0dd348e693d2ca7264f4d240e8c7ad42a75b4f6",
+      "scenario_sha256": "5094a1c63708c6a1c2d3ad1a0adbee682ba8dad8feef3c6e8a99e2a37248648f",
+      "source_sha256": "787ced95a28a40912345d80d65902a05ed653adaf07d913904a44b99024a1dde",
       "variants": [
         "ball_mill",
         "bull_nose",
@@ -82,12 +82,12 @@
   },
   "nx_create_cam_turn_operation": {
     "v2412": {
-      "checks": 40,
+      "checks": 41,
       "nx_build": "2412.4001",
-      "recorded": "2026-12-17T14:25:42Z",
+      "recorded": "2026-12-17T15:14:06Z",
       "scenario": "acceptance/cam/turning.json",
-      "scenario_sha256": "3d56d7439be3edea6532c002136a19d93082fb76a49e2ac05ce9647fc8341861",
-      "source_sha256": "b4c1f5bdc660b40882b73b2276a3005e86f272b01000e9de99d982106d373f63",
+      "scenario_sha256": "5094a1c63708c6a1c2d3ad1a0adbee682ba8dad8feef3c6e8a99e2a37248648f",
+      "source_sha256": "b5a01845c8e7d7c36753410fd0c95a6192b401abf1869f8ab734db38a5a21f9b",
       "variants": [
         "center_drill",
         "facing",
@@ -103,7 +103,7 @@
     "v2412": {
       "checks": 82,
       "nx_build": "2412.4001",
-      "recorded": "2026-12-17T14:25:01Z",
+      "recorded": "2026-12-17T15:13:27Z",
       "scenario": "acceptance/cam/milling.json",
       "scenario_sha256": "b0a3a8313230b9b4637d761e9c239d1dc43a97e5a9ae715d9b66cf7a7d9bca72",
       "source_sha256": "bfb59c4c6773c486256e64a0bfcff4ad533945de3a3bac8a0ae885b03e8849cf",
@@ -112,12 +112,12 @@
   },
   "nx_edit_cam_group": {
     "v2412": {
-      "checks": 40,
+      "checks": 41,
       "nx_build": "2412.4001",
-      "recorded": "2026-12-17T14:25:42Z",
+      "recorded": "2026-12-17T15:14:06Z",
       "scenario": "acceptance/cam/turning.json",
-      "scenario_sha256": "3d56d7439be3edea6532c002136a19d93082fb76a49e2ac05ce9647fc8341861",
-      "source_sha256": "758420dd9ec115a3a79b244d90098bde98cd1d560e5b27fa228b9864f45ed6aa",
+      "scenario_sha256": "5094a1c63708c6a1c2d3ad1a0adbee682ba8dad8feef3c6e8a99e2a37248648f",
+      "source_sha256": "e1cfc3497fbeb643b1ebed9248a77d204bf98eafab611606602cc4ae5253afb3",
       "variants": [
         "avoidance",
         "mcs",
@@ -128,12 +128,12 @@
   },
   "nx_edit_cam_operation": {
     "v2412": {
-      "checks": 40,
+      "checks": 41,
       "nx_build": "2412.4001",
-      "recorded": "2026-12-17T14:25:42Z",
+      "recorded": "2026-12-17T15:14:06Z",
       "scenario": "acceptance/cam/turning.json",
-      "scenario_sha256": "3d56d7439be3edea6532c002136a19d93082fb76a49e2ac05ce9647fc8341861",
-      "source_sha256": "b4c1f5bdc660b40882b73b2276a3005e86f272b01000e9de99d982106d373f63",
+      "scenario_sha256": "5094a1c63708c6a1c2d3ad1a0adbee682ba8dad8feef3c6e8a99e2a37248648f",
+      "source_sha256": "b5a01845c8e7d7c36753410fd0c95a6192b401abf1869f8ab734db38a5a21f9b",
       "variants": [
         "drill",
         "mill",
@@ -145,10 +145,10 @@
     "v2412": {
       "checks": 82,
       "nx_build": "2412.4001",
-      "recorded": "2026-12-17T14:25:01Z",
+      "recorded": "2026-12-17T15:13:27Z",
       "scenario": "acceptance/cam/milling.json",
       "scenario_sha256": "b0a3a8313230b9b4637d761e9c239d1dc43a97e5a9ae715d9b66cf7a7d9bca72",
-      "source_sha256": "417e167504864d44d9e12202b0dd348e693d2ca7264f4d240e8c7ad42a75b4f6",
+      "source_sha256": "787ced95a28a40912345d80d65902a05ed653adaf07d913904a44b99024a1dde",
       "variants": []
     }
   },
@@ -156,7 +156,7 @@
     "v2412": {
       "checks": 82,
       "nx_build": "2412.4001",
-      "recorded": "2026-12-17T14:25:01Z",
+      "recorded": "2026-12-17T15:13:27Z",
       "scenario": "acceptance/cam/milling.json",
       "scenario_sha256": "b0a3a8313230b9b4637d761e9c239d1dc43a97e5a9ae715d9b66cf7a7d9bca72",
       "source_sha256": "027234fd090247a50b19e4e58b969cbdaa086f48b9732300afa34348c678318f",
@@ -189,7 +189,7 @@
     "v2412": {
       "checks": 82,
       "nx_build": "2412.4001",
-      "recorded": "2026-12-17T14:25:01Z",
+      "recorded": "2026-12-17T15:13:27Z",
       "scenario": "acceptance/cam/milling.json",
       "scenario_sha256": "b0a3a8313230b9b4637d761e9c239d1dc43a97e5a9ae715d9b66cf7a7d9bca72",
       "source_sha256": "dab00a8fb1dc49c058d883b02ae27d4b63812635ee7adde405f4f7e6128135d9",
@@ -200,7 +200,7 @@
     "v2412": {
       "checks": 82,
       "nx_build": "2412.4001",
-      "recorded": "2026-12-17T14:25:01Z",
+      "recorded": "2026-12-17T15:13:27Z",
       "scenario": "acceptance/cam/milling.json",
       "scenario_sha256": "b0a3a8313230b9b4637d761e9c239d1dc43a97e5a9ae715d9b66cf7a7d9bca72",
       "source_sha256": "9ae80f7963a1d0efabec7338553bda0abd1e5bf4bd59d6b01995938d80a01575",
@@ -211,7 +211,7 @@
     "v2412": {
       "checks": 82,
       "nx_build": "2412.4001",
-      "recorded": "2026-12-17T14:25:01Z",
+      "recorded": "2026-12-17T15:13:27Z",
       "scenario": "acceptance/cam/milling.json",
       "scenario_sha256": "b0a3a8313230b9b4637d761e9c239d1dc43a97e5a9ae715d9b66cf7a7d9bca72",
       "source_sha256": "dab00a8fb1dc49c058d883b02ae27d4b63812635ee7adde405f4f7e6128135d9",
@@ -222,7 +222,7 @@
     "v2412": {
       "checks": 82,
       "nx_build": "2412.4001",
-      "recorded": "2026-12-17T14:25:01Z",
+      "recorded": "2026-12-17T15:13:27Z",
       "scenario": "acceptance/cam/milling.json",
       "scenario_sha256": "b0a3a8313230b9b4637d761e9c239d1dc43a97e5a9ae715d9b66cf7a7d9bca72",
       "source_sha256": "bfb59c4c6773c486256e64a0bfcff4ad533945de3a3bac8a0ae885b03e8849cf",
@@ -233,7 +233,7 @@
     "v2412": {
       "checks": 82,
       "nx_build": "2412.4001",
-      "recorded": "2026-12-17T14:25:01Z",
+      "recorded": "2026-12-17T15:13:27Z",
       "scenario": "acceptance/cam/milling.json",
       "scenario_sha256": "b0a3a8313230b9b4637d761e9c239d1dc43a97e5a9ae715d9b66cf7a7d9bca72",
       "source_sha256": "dab00a8fb1dc49c058d883b02ae27d4b63812635ee7adde405f4f7e6128135d9",

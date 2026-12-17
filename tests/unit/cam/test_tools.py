@@ -79,16 +79,29 @@ def test_create_and_edit_all_tool_families():
     )
     assert od.ok and od.data["nose_radius"] == 0.8 and od.data["spindle_mcs"] == "MCS_MAIN_SPINDLE"
 
+    # Failed tool creation must clean up the created tool so retrying the same name works
+    bad_mcs = run(
+        nx,
+        "nx_create_cam_tool",
+        kind="groove",
+        name="T02",
+        insert_width=4.0,
+        nose_radius=0.2,
+        spindle_mcs="NO_SUCH_MCS",
+    )
+    assert not bad_mcs.ok and bad_mcs.error["code"] == "NX_NOT_FOUND"
+
     grv = run(
         nx,
         "nx_create_cam_tool",
         kind="groove",
         name="T02",
         insert_width=4.0,
+        nose_radius=0.2,
         number=12,
         spindle_mcs="MCS_MAIN_SPINDLE",
     )
-    assert grv.ok and grv.data["insert_width"] == 4.0
+    assert grv.ok and grv.data["insert_width"] == 4.0 and grv.data["nose_radius"] == 0.2
 
     thd = run(
         nx,

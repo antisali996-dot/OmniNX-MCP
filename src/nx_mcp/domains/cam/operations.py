@@ -258,36 +258,39 @@ def nx_create_cam_mill_operation(
             pg_obj, meth_obj, tl_obj, geo_obj, tpl, subtype, common.no_default_op(tx), name
         )
     tx.built = True
+    try:
+        with builders.build(tx, oc.CreateBuilder, op) as b:
+            bname = type(b.native).__name__
+            if face_objs is not None:
+                if not b.has("CutAreaGeometry"):
+                    fail("NX_UNSUPPORTED_OPTION", f"{bname} has no CutAreaGeometry")
+                common.set_geometry_objects(tx, b.CutAreaGeometry, face_objs, "Face")
+            if hole_objs is not None:
+                if not b.has("GetFeatureGeometry"):
+                    fail("NX_UNSUPPORTED_OPTION", f"{bname} has no feature geometry for holes")
+                fg = b.GetFeatureGeometry()
+                fg.CreateFeatures(hole_objs, "HOLE")
+            if hole_depth is not None:
+                if b.has("HoleDepthType") and b.has("HoleDepthTypes"):
+                    with contextlib.suppress(Exception):
+                        b.HoleDepthType = b.HoleDepthTypes.Rule
+                if b.has("HoleDepth"):
+                    common.set_inheritable(b.HoleDepth, float(hole_depth))
+            _apply_stock(b, part_stock=part_stock, floor_stock=floor_stock)
+            if depth_per_cut is not None:
+                _apply_depth(b, float(depth_per_cut))
+            if stepover_percent is not None:
+                _apply_stepover(b, float(stepover_percent))
+            common.configure_feeds(tx, b, rpm=rpm, feed=feed)
+            b.commit()
 
-    with builders.build(tx, oc.CreateBuilder, op) as b:
-        bname = type(b.native).__name__
-        if face_objs is not None:
-            if not b.has("CutAreaGeometry"):
-                fail("NX_UNSUPPORTED_OPTION", f"{bname} has no CutAreaGeometry")
-            common.set_geometry_objects(tx, b.CutAreaGeometry, face_objs, "Face")
-        if hole_objs is not None:
-            if not b.has("GetFeatureGeometry"):
-                fail("NX_UNSUPPORTED_OPTION", f"{bname} has no feature geometry for holes")
-            fg = b.GetFeatureGeometry()
-            fg.CreateFeatures(hole_objs, "HOLE")
-        if hole_depth is not None:
-            if b.has("HoleDepthType") and b.has("HoleDepthTypes"):
-                with contextlib.suppress(Exception):
-                    b.HoleDepthType = b.HoleDepthTypes.Rule
-            if b.has("HoleDepth"):
-                common.set_inheritable(b.HoleDepth, float(hole_depth))
-        _apply_stock(b, part_stock=part_stock, floor_stock=floor_stock)
-        if depth_per_cut is not None:
-            _apply_depth(b, float(depth_per_cut))
-        if stepover_percent is not None:
-            _apply_stepover(b, float(stepover_percent))
-        common.configure_feeds(tx, b, rpm=rpm, feed=feed)
-        b.commit()
-
-    expected = {"program": program, "tool": tool, "geometry": geometry, "method": method}
-    return _finish_op(
-        tx, setup_obj, op, kind=kind, builder_name=bname, generate=generate, expected=expected
-    )
+        expected = {"program": program, "tool": tool, "geometry": geometry, "method": method}
+        return _finish_op(
+            tx, setup_obj, op, kind=kind, builder_name=bname, generate=generate, expected=expected
+        )
+    except BaseException:
+        common.rollback_created(tx, op)
+        raise
 
 
 @tool(
@@ -383,46 +386,52 @@ def nx_create_cam_turn_operation(
             pg_obj, meth_obj, tl_obj, geo_obj, tpl, subtype, common.no_default_op(tx), name
         )
     tx.built = True
-
     crest_line = None
-    with builders.build(tx, oc.CreateBuilder, op) as b:
-        bname = type(b.native).__name__
-        if kind == "thread":
-            b.InputMode = b.InputModes.Manual
-            b.DepthOption = b.DepthOptionTypes.DepthAndAngle
-            b.ThreadDirection = (
-                b.ThreadDirections.Reverse if reverse_thread else b.ThreadDirections.Forward
-            )
-            b.UseMachineCycle = False
-            b.CrestLineDirection = False
-            ps = b.CutParameters.PitchSetting
-            ps.Option = ps.OptionTypes.Pitch
-            ps.Distance = float(pitch)  # type: ignore[arg-type]
-            assert crest_start is not None and crest_end is not None
-            p0 = tx.nx.Point3d(*(float(c) for c in crest_start))
-            p1 = tx.nx.Point3d(*(float(c) for c in crest_end))
-            crest_line = tx.part.Curves.CreateLine(p0, p1)
-            b.CrestLine = crest_line
-            b.TotalDepth.Value = float(total_depth)  # type: ignore[arg-type]
-        elif kind == "center_drill":
-            if drill_depth is not None:
-                b.DepthOption = b.DepthTypes.Distance
-                b.DepthDistance.Value = float(drill_depth)
-        else:
-            _apply_stock(b, part_stock=part_stock, floor_stock=None)
-            if depth_per_cut is not None:
-                _apply_depth(b, float(depth_per_cut))
-            _apply_trim_planes(tx, b, axial_trim=axial_trim, radial_trim=radial_trim)
-        common.configure_feeds(tx, b, rpm=rpm, css=css, feed_per_rev=feed_per_rev)
-        b.commit()
-    if crest_line is not None:
-        with contextlib.suppress(Exception):
-            crest_line.Blank()
+    try:
+        with builders.build(tx, oc.CreateBuilder, op) as b:
+            bname = type(b.native).__name__
+            if kind == "thread":
+                b.InputMode = b.InputModes.Manual
+                b.DepthOption = b.DepthOptionTypes.DepthAndAngle
+                b.ThreadDirection = (
+                    b.ThreadDirections.Reverse if reverse_thread else b.ThreadDirections.Forward
+                )
+                b.UseMachineCycle = False
+                b.CrestLineDirection = False
+                ps = b.CutParameters.PitchSetting
+                ps.Option = ps.OptionTypes.Pitch
+                ps.Distance = float(pitch)  # type: ignore[arg-type]
+                assert crest_start is not None and crest_end is not None
+                p0 = tx.nx.Point3d(*(float(c) for c in crest_start))
+                p1 = tx.nx.Point3d(*(float(c) for c in crest_end))
+                crest_line = tx.part.Curves.CreateLine(p0, p1)
+                b.CrestLine = crest_line
+                b.TotalDepth.Value = float(total_depth)  # type: ignore[arg-type]
+            elif kind == "center_drill":
+                if drill_depth is not None:
+                    b.DepthOption = b.DepthTypes.Distance
+                    b.DepthDistance.Value = float(drill_depth)
+            else:
+                _apply_stock(b, part_stock=part_stock, floor_stock=None)
+                if depth_per_cut is not None:
+                    _apply_depth(b, float(depth_per_cut))
+                _apply_trim_planes(tx, b, axial_trim=axial_trim, radial_trim=radial_trim)
+            common.configure_feeds(tx, b, rpm=rpm, css=css, feed_per_rev=feed_per_rev)
+            b.commit()
+        if crest_line is not None:
+            with contextlib.suppress(Exception):
+                crest_line.Blank()
 
-    expected = {"program": program, "tool": tool, "geometry": geometry, "method": method}
-    return _finish_op(
-        tx, setup_obj, op, kind=kind, builder_name=bname, generate=generate, expected=expected
-    )
+        expected = {"program": program, "tool": tool, "geometry": geometry, "method": method}
+        return _finish_op(
+            tx, setup_obj, op, kind=kind, builder_name=bname, generate=generate, expected=expected
+        )
+    except BaseException:
+        if crest_line is not None:
+            with contextlib.suppress(Exception):
+                common.rollback_created(tx, crest_line)
+        common.rollback_created(tx, op)
+        raise
 
 
 EditOpKind = Literal["mill", "turn", "drill"]

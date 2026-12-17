@@ -282,15 +282,29 @@ class TurnToolBuilder(_ToolBuilderBase):
 class GrooveToolBuilder(TurnToolBuilder):
     def __init__(self, tool, tracker):
         super().__init__(tool, tracker)
+        self.NoseRadiusBuilder = None
+        self.LeftRadiusBuilder = _Val(tool._data.get("nose_radius", 0.2))
+        self.RightRadiusBuilder = _Val(tool._data.get("nose_radius", 0.2))
+        self.InsertWidthBuilder = _Val(tool._data.get("insert_width", 3.0))
+
+    def _apply(self):
+        self._owner._data["number"] = self.TlNumberBuilder.Value
+        self._owner._data["adjust"] = self.TlAdjRegBuilder.Value
+        self._owner._data["nose_radius"] = self.LeftRadiusBuilder.Value
+        self._owner._data["orient_angle"] = self.OrientAngleBuilder.Value
+        self._owner._data["min_boring_diameter"] = self.MinBoringDiameterBuilder.Value
+        self._owner._data["spindle_mcs"] = self.McsSpindleGroup
+        self._owner._data["insert_width"] = self.InsertWidthBuilder.Value
+
+
+class ThreadToolBuilder(TurnToolBuilder):
+    def __init__(self, tool, tracker):
+        super().__init__(tool, tracker)
         self.InsertWidthBuilder = _Val(tool._data.get("insert_width", 3.0))
 
     def _apply(self):
         super()._apply()
         self._owner._data["insert_width"] = self.InsertWidthBuilder.Value
-
-
-class ThreadToolBuilder(GrooveToolBuilder):
-    pass
 
 
 class CavityMillingBuilder(_CamBuilderBase):

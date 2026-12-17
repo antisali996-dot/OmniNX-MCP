@@ -436,73 +436,78 @@ def nx_create_cam_group(
         else setup_obj.GetRoot(common.view_enum(tx, view_key))
     )
 
-    with common.release_cam_templates(tx), native(default="NX_BUILD_FAILED"):
-        if kind == "program":
-            grp = gc.CreateProgram(parent_obj, "mill_planar", "PROGRAM", no_def, name)
-            tx.built = True
-            return {
-                "name": str(grp.Name),
-                "kind": "program",
-                "type": type(grp).__name__,
-                "parent": str(parent_obj.Name),
-            }
-        if kind == "method":
-            tpl, st = ("turning", "TURNING_METHOD") if lathe else ("mill_planar", "MILL_METHOD")
-            grp = gc.CreateMethod(parent_obj, tpl, st, no_def, name)
-            tx.built = True
-            return _configure_method(
-                tx, gc, grp, lathe=lathe, part_stock=part_stock, intol=intol, outtol=outtol
-            )
-        if kind == "mcs":
-            tpl, st = ("turning", "MCS_SPINDLE") if lathe else ("mill_planar", "MCS")
-            grp = gc.CreateGeometry(parent_obj, tpl, st, no_def, name)
-            tx.built = True
-            return _configure_mcs(
-                tx,
-                gc,
-                grp,
-                lathe=lathe,
-                origin=origin,
-                x_axis=x_axis,
-                y_axis=y_axis,
-                fixture_offset=fixture_offset,
-                safe_distance=safe_distance,
-                workplane=workplane,
-            )
-        if kind == "workpiece":
-            if lathe:
-                grp = gc.CreateGeometry(parent_obj, "turning", "TURNING_GEOMETRY", no_def, name)
+    grp = None
+    try:
+        with common.release_cam_templates(tx), native(default="NX_BUILD_FAILED"):
+            if kind == "program":
+                grp = gc.CreateProgram(parent_obj, "mill_planar", "PROGRAM", no_def, name)
                 tx.built = True
                 return {
                     "name": str(grp.Name),
-                    "kind": "workpiece",
+                    "kind": "program",
                     "type": type(grp).__name__,
                     "parent": str(parent_obj.Name),
-                    "lathe": True,
                 }
-            grp = gc.CreateGeometry(parent_obj, "mill_planar", "WORKPIECE", no_def, name)
+            if kind == "method":
+                tpl, st = ("turning", "TURNING_METHOD") if lathe else ("mill_planar", "MILL_METHOD")
+                grp = gc.CreateMethod(parent_obj, tpl, st, no_def, name)
+                tx.built = True
+                return _configure_method(
+                    tx, gc, grp, lathe=lathe, part_stock=part_stock, intol=intol, outtol=outtol
+                )
+            if kind == "mcs":
+                tpl, st = ("turning", "MCS_SPINDLE") if lathe else ("mill_planar", "MCS")
+                grp = gc.CreateGeometry(parent_obj, tpl, st, no_def, name)
+                tx.built = True
+                return _configure_mcs(
+                    tx,
+                    gc,
+                    grp,
+                    lathe=lathe,
+                    origin=origin,
+                    x_axis=x_axis,
+                    y_axis=y_axis,
+                    fixture_offset=fixture_offset,
+                    safe_distance=safe_distance,
+                    workplane=workplane,
+                )
+            if kind == "workpiece":
+                if lathe:
+                    grp = gc.CreateGeometry(parent_obj, "turning", "TURNING_GEOMETRY", no_def, name)
+                    tx.built = True
+                    return {
+                        "name": str(grp.Name),
+                        "kind": "workpiece",
+                        "type": type(grp).__name__,
+                        "parent": str(parent_obj.Name),
+                        "lathe": True,
+                    }
+                grp = gc.CreateGeometry(parent_obj, "mill_planar", "WORKPIECE", no_def, name)
+                tx.built = True
+                return _configure_workpiece(
+                    tx,
+                    gc,
+                    grp,
+                    part_bodies=part_objs,
+                    blank_bodies=blank_bodies,
+                    blank_offset=float(blank_offset) if blank_offset is not None else None,
+                    check_bodies=check_bodies,
+                )
+            # avoidance
+            grp = gc.CreateGeometry(parent_obj, "turning", "AVOIDANCE", no_def, name)
             tx.built = True
-            return _configure_workpiece(
+            return _configure_avoidance(
                 tx,
                 gc,
                 grp,
-                part_bodies=part_objs,
-                blank_bodies=blank_bodies,
-                blank_offset=float(blank_offset) if blank_offset is not None else None,
-                check_bodies=check_bodies,
+                from_point=from_point,
+                start_point=start_point,
+                return_point=return_point,
+                motion=motion,
             )
-        # avoidance
-        grp = gc.CreateGeometry(parent_obj, "turning", "AVOIDANCE", no_def, name)
-        tx.built = True
-        return _configure_avoidance(
-            tx,
-            gc,
-            grp,
-            from_point=from_point,
-            start_point=start_point,
-            return_point=return_point,
-            motion=motion,
-        )
+    except BaseException:
+        common.rollback_created(tx, grp)
+        raise
 
 
 def _detect_group_kind(tx: Tx, gc, grp) -> tuple[GroupKind, bool]:

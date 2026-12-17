@@ -151,52 +151,57 @@ def _apply_and_read_tool(
     )
     factory = getattr(gc, factory_name)
     with builders.build(tx, factory, tool_obj) as b:
-        if number is not None and b.has("TlNumberBuilder"):
+        if number is not None and b.has("TlNumberBuilder") and b.TlNumberBuilder is not None:
             b.TlNumberBuilder.Value = int(number)
-        if adjust is not None and b.has("TlAdjRegBuilder"):
+        if adjust is not None and b.has("TlAdjRegBuilder") and b.TlAdjRegBuilder is not None:
             b.TlAdjRegBuilder.Value = int(adjust)
         if diameter is not None:
-            if not b.has("TlDiameterBuilder"):
+            if not b.has("TlDiameterBuilder") or b.TlDiameterBuilder is None:
                 fail("NX_UNSUPPORTED_OPTION", f"{type(b.native).__name__} has no diameter")
             b.TlDiameterBuilder.Value = float(diameter)
         if corner_radius is not None:
-            if not b.has("TlCor1RadBuilder"):
+            if not b.has("TlCor1RadBuilder") or b.TlCor1RadBuilder is None:
                 fail("NX_UNSUPPORTED_OPTION", f"{type(b.native).__name__} has no corner_radius")
             b.TlCor1RadBuilder.Value = float(corner_radius)
         if length is not None:
-            if not b.has("TlHeightBuilder"):
+            if not b.has("TlHeightBuilder") or b.TlHeightBuilder is None:
                 fail("NX_UNSUPPORTED_OPTION", f"{type(b.native).__name__} has no length")
             b.TlHeightBuilder.Value = float(length)
         if flute_length is not None:
-            if not b.has("TlFluteLnBuilder"):
+            if not b.has("TlFluteLnBuilder") or b.TlFluteLnBuilder is None:
                 fail("NX_UNSUPPORTED_OPTION", f"{type(b.native).__name__} has no flute_length")
             b.TlFluteLnBuilder.Value = float(flute_length)
         if flutes is not None:
-            if not b.has("TlNumFlutesBuilder"):
+            if not b.has("TlNumFlutesBuilder") or b.TlNumFlutesBuilder is None:
                 fail("NX_UNSUPPORTED_OPTION", f"{type(b.native).__name__} has no flutes")
             b.TlNumFlutesBuilder.Value = int(flutes)
         if point_angle is not None:
-            if not b.has("TlPointAngBuilder"):
+            if not b.has("TlPointAngBuilder") or b.TlPointAngBuilder is None:
                 fail("NX_UNSUPPORTED_OPTION", f"{type(b.native).__name__} has no point_angle")
             b.TlPointAngBuilder.Value = float(point_angle)
         if taper_angle is not None:
-            if not b.has("TlTaperAngBuilder"):
+            if not b.has("TlTaperAngBuilder") or b.TlTaperAngBuilder is None:
                 fail("NX_UNSUPPORTED_OPTION", f"{type(b.native).__name__} has no taper_angle")
             b.TlTaperAngBuilder.Value = float(taper_angle)
         if nose_radius is not None:
-            if not b.has("NoseRadiusBuilder"):
+            if b.has("NoseRadiusBuilder") and b.NoseRadiusBuilder is not None:
+                b.NoseRadiusBuilder.Value = float(nose_radius)
+            elif b.has("LeftRadiusBuilder") and b.LeftRadiusBuilder is not None:
+                b.LeftRadiusBuilder.Value = float(nose_radius)
+                if b.has("RightRadiusBuilder") and b.RightRadiusBuilder is not None:
+                    b.RightRadiusBuilder.Value = float(nose_radius)
+            else:
                 fail("NX_UNSUPPORTED_OPTION", f"{type(b.native).__name__} has no nose_radius")
-            b.NoseRadiusBuilder.Value = float(nose_radius)
         if insert_width is not None:
             if not b.has("InsertWidthBuilder") or b.InsertWidthBuilder is None:
                 fail("NX_UNSUPPORTED_OPTION", f"{type(b.native).__name__} has no insert_width")
             b.InsertWidthBuilder.Value = float(insert_width)
         if orient_angle is not None:
-            if not b.has("OrientAngleBuilder"):
+            if not b.has("OrientAngleBuilder") or b.OrientAngleBuilder is None:
                 fail("NX_UNSUPPORTED_OPTION", f"{type(b.native).__name__} has no orient_angle")
             b.OrientAngleBuilder.Value = float(orient_angle)
         if min_boring_diameter is not None:
-            if not b.has("MinBoringDiameterBuilder"):
+            if not b.has("MinBoringDiameterBuilder") or b.MinBoringDiameterBuilder is None:
                 fail(
                     "NX_UNSUPPORTED_OPTION",
                     f"{type(b.native).__name__} has no min_boring_diameter",
@@ -216,23 +221,29 @@ def _apply_and_read_tool(
             "name": str(tool_obj.Name),
             "kind": kind_label,
             "builder": bname,
-            "number": int(rb.TlNumberBuilder.Value) if rb.has("TlNumberBuilder") else None,
-            "adjust": int(rb.TlAdjRegBuilder.Value) if rb.has("TlAdjRegBuilder") else None,
+            "number": int(rb.TlNumberBuilder.Value)
+            if rb.has("TlNumberBuilder") and rb.TlNumberBuilder is not None
+            else None,
+            "adjust": int(rb.TlAdjRegBuilder.Value)
+            if rb.has("TlAdjRegBuilder") and rb.TlAdjRegBuilder is not None
+            else None,
         }
-        if rb.has("TlDiameterBuilder"):
+        if rb.has("TlDiameterBuilder") and rb.TlDiameterBuilder is not None:
             out["diameter"] = common.read_inheritable(rb.TlDiameterBuilder)
-        if rb.has("TlCor1RadBuilder"):
+        if rb.has("TlCor1RadBuilder") and rb.TlCor1RadBuilder is not None:
             out["corner_radius"] = common.read_inheritable(rb.TlCor1RadBuilder)
-        if rb.has("TlHeightBuilder"):
+        if rb.has("TlHeightBuilder") and rb.TlHeightBuilder is not None:
             out["length"] = common.read_inheritable(rb.TlHeightBuilder)
-        if rb.has("TlFluteLnBuilder"):
+        if rb.has("TlFluteLnBuilder") and rb.TlFluteLnBuilder is not None:
             out["flute_length"] = common.read_inheritable(rb.TlFluteLnBuilder)
-        if rb.has("TlNumFlutesBuilder"):
+        if rb.has("TlNumFlutesBuilder") and rb.TlNumFlutesBuilder is not None:
             out["flutes"] = int(rb.TlNumFlutesBuilder.Value)
-        if rb.has("TlPointAngBuilder"):
+        if rb.has("TlPointAngBuilder") and rb.TlPointAngBuilder is not None:
             out["point_angle"] = common.read_inheritable(rb.TlPointAngBuilder)
-        if rb.has("NoseRadiusBuilder"):
+        if rb.has("NoseRadiusBuilder") and rb.NoseRadiusBuilder is not None:
             out["nose_radius"] = common.read_inheritable(rb.NoseRadiusBuilder)
+        elif rb.has("LeftRadiusBuilder") and rb.LeftRadiusBuilder is not None:
+            out["nose_radius"] = common.read_inheritable(rb.LeftRadiusBuilder)
         if rb.has("InsertWidthBuilder") and rb.InsertWidthBuilder is not None:
             out["insert_width"] = common.read_inheritable(rb.InsertWidthBuilder)
         if rb.has("McsSpindleGroup") and rb.McsSpindleGroup is not None:
@@ -322,28 +333,32 @@ def nx_create_cam_tool(
         tool_obj = gc.CreateTool(parent_obj, tpl, subtype, common.no_default_nc(tx), name)
     tx.built = True
     cr = 0.0 if kind == "flat_mill" and corner_radius is None else corner_radius
-    return _apply_and_read_tool(
-        tx,
-        gc,
-        tool_obj,
-        factory_name,
-        kind,
-        setup_obj=setup_obj,
-        diameter=diameter,
-        corner_radius=cr,
-        length=length,
-        flute_length=flute_length,
-        flutes=flutes,
-        point_angle=point_angle,
-        taper_angle=taper_angle,
-        number=number,
-        adjust=adjust if adjust is not None else number,
-        nose_radius=nose_radius,
-        insert_width=insert_width,
-        orient_angle=orient_angle,
-        min_boring_diameter=min_boring_diameter,
-        spindle_mcs=spindle_mcs,
-    )
+    try:
+        return _apply_and_read_tool(
+            tx,
+            gc,
+            tool_obj,
+            factory_name,
+            kind,
+            setup_obj=setup_obj,
+            diameter=diameter,
+            corner_radius=cr,
+            length=length,
+            flute_length=flute_length,
+            flutes=flutes,
+            point_angle=point_angle,
+            taper_angle=taper_angle,
+            number=number,
+            adjust=adjust if adjust is not None else number,
+            nose_radius=nose_radius,
+            insert_width=insert_width,
+            orient_angle=orient_angle,
+            min_boring_diameter=min_boring_diameter,
+            spindle_mcs=spindle_mcs,
+        )
+    except BaseException:
+        common.rollback_created(tx, tool_obj)
+        raise
 
 
 @tool(

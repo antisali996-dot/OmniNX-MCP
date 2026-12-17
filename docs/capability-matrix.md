@@ -3,7 +3,7 @@
 Generated from the catalogue (`nx_mcp.core.catalogue`) with the acceptance evidence in `src/nx_mcp/evidence/`; do not edit this table by hand.
 Run `python scripts/generate_capability_matrix.py` to regenerate, or add `--check` to detect drift.
 
-Canonical SHA-256 (catalogue evidence): `c3a6ab8b142fed358d79a12cbfdd5878c390514c0d22daefbdeb81f5ea03d05a`.
+Canonical SHA-256 (catalogue evidence): `ce7a93c3ff32a15f22d38fb7a3e73de9d84b047ce036117d2c216745e6b704b3`.
 
 These labels report recorded evidence, not certification or independent verification of its claims. A catalogue tool is Native-tested when the acceptance runner recorded machine-checked scenario evidence for an NX build (listed per variant); only that scope and build are covered. Without it the tool is Experimental, hidden from discovery and refused in production.
 
@@ -44,11 +44,11 @@ These labels report recorded evidence, not certification or independent verifica
 | nx_create_bounded_plane | Native-tested | freeform | model | v2406: tested; 31 checks in acceptance/freeform/bounded.json |
 | nx_create_bridge_curve | Native-tested | freeform | model | v2406: tested; 91 checks in acceptance/freeform/curve_edit.json |
 | nx_create_bridge_surface | Native-tested | freeform | model | v2406: all variants; 41 checks in acceptance/freeform/surface_checks.json |
-| nx_create_cam_group | Native-tested | cam | model | v2412: all variants; 40 checks in acceptance/cam/turning.json |
+| nx_create_cam_group | Native-tested | cam | model | v2412: all variants; 41 checks in acceptance/cam/turning.json |
 | nx_create_cam_mill_operation | Native-tested | cam | model | v2412: all variants; 82 checks in acceptance/cam/milling.json |
 | nx_create_cam_setup | Native-tested | cam | model | v2412: tested; 82 checks in acceptance/cam/milling.json |
-| nx_create_cam_tool | Native-tested | cam | model | v2412: all variants; 40 checks in acceptance/cam/turning.json |
-| nx_create_cam_turn_operation | Native-tested | cam | model | v2412: all variants; 40 checks in acceptance/cam/turning.json |
+| nx_create_cam_tool | Native-tested | cam | model | v2412: all variants; 41 checks in acceptance/cam/turning.json |
+| nx_create_cam_turn_operation | Native-tested | cam | model | v2412: all variants; 41 checks in acceptance/cam/turning.json |
 | nx_create_centerline | Native-tested | drawing | model | v2406: all variants; 20 checks in acceptance/drawing/symbols_centerlines.json |
 | nx_create_chamfer | Native-tested | modeling | model | v2406: all variants; 8 checks in acceptance/modeling/tangent_chain.json |
 | nx_create_checkpoint | Native-tested | session | session | v2406: tested; 41 checks in acceptance/session/undo_survives_load.json |
@@ -175,8 +175,8 @@ These labels report recorded evidence, not certification or independent verifica
 | nx_edit_arrangement | Native-tested | assembly | model | v2406: all variants; 40 checks in acceptance/assembly/assembly_cut.json |
 | nx_edit_assembly_constraint | Native-tested | assembly | model | v2406: tested; 82 checks in acceptance/assembly/constraints.json |
 | nx_edit_blend_order | Native-tested | modeling | model | v2406: tested; 15 checks in acceptance/modeling/sync_blends.json |
-| nx_edit_cam_group | Native-tested | cam | model | v2412: all variants; 40 checks in acceptance/cam/turning.json |
-| nx_edit_cam_operation | Native-tested | cam | model | v2412: all variants; 40 checks in acceptance/cam/turning.json |
+| nx_edit_cam_group | Native-tested | cam | model | v2412: all variants; 41 checks in acceptance/cam/turning.json |
+| nx_edit_cam_operation | Native-tested | cam | model | v2412: all variants; 41 checks in acceptance/cam/turning.json |
 | nx_edit_cam_tool | Native-tested | cam | model | v2412: tested; 82 checks in acceptance/cam/milling.json |
 | nx_edit_component | Native-tested | assembly | model | v2406: tested; 42 checks in acceptance/assembly/new_component.json |
 | nx_edit_component_group | Native-tested | assembly | model | v2406: tested; 99 checks in acceptance/assembly/weight_management.json |

@@ -1,7 +1,7 @@
 {
   "format": 2,
   "scenario": "acceptance/cam/turning.json",
-  "scenario_sha256": "3d56d7439be3edea6532c002136a19d93082fb76a49e2ac05ce9647fc8341861",
+  "scenario_sha256": "5094a1c63708c6a1c2d3ad1a0adbee682ba8dad8feef3c6e8a99e2a37248648f",
   "domain": "cam",
   "covers": {
     "nx_create_cam_group": [
@@ -32,15 +32,15 @@
   "nx_version": "v2412",
   "nx_build": "2412.4001",
   "sources": {
-    "nx_create_cam_group": "758420dd9ec115a3a79b244d90098bde98cd1d560e5b27fa228b9864f45ed6aa",
-    "nx_edit_cam_group": "758420dd9ec115a3a79b244d90098bde98cd1d560e5b27fa228b9864f45ed6aa",
-    "nx_create_cam_tool": "417e167504864d44d9e12202b0dd348e693d2ca7264f4d240e8c7ad42a75b4f6",
-    "nx_create_cam_turn_operation": "b4c1f5bdc660b40882b73b2276a3005e86f272b01000e9de99d982106d373f63",
-    "nx_edit_cam_operation": "b4c1f5bdc660b40882b73b2276a3005e86f272b01000e9de99d982106d373f63"
+    "nx_create_cam_group": "e1cfc3497fbeb643b1ebed9248a77d204bf98eafab611606602cc4ae5253afb3",
+    "nx_edit_cam_group": "e1cfc3497fbeb643b1ebed9248a77d204bf98eafab611606602cc4ae5253afb3",
+    "nx_create_cam_tool": "787ced95a28a40912345d80d65902a05ed653adaf07d913904a44b99024a1dde",
+    "nx_create_cam_turn_operation": "b5a01845c8e7d7c36753410fd0c95a6192b401abf1869f8ab734db38a5a21f9b",
+    "nx_edit_cam_operation": "b5a01845c8e7d7c36753410fd0c95a6192b401abf1869f8ab734db38a5a21f9b"
   },
-  "recorded": "2026-12-17T14:25:42Z",
+  "recorded": "2026-12-17T15:14:06Z",
   "passed": true,
-  "checks": 40,
+  "checks": 41,
   "failed_checks": 0,
   "steps": [
     {
@@ -153,7 +153,7 @@
       "call": "nx_create_cam_tool",
       "setup": false,
       "passed": true,
-      "checks": 2
+      "checks": 3
     },
     {
       "index": 17,
