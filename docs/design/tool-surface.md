@@ -6,7 +6,7 @@ purpose and rationale. Scope: the public tool surface (names, arguments,
 results, errors, profiles) of the catalogue-based re-architecture. Names and
 arguments change freely: no aliases, no backwards compatibility.
 
-**Summary.** The catalogue has **269 catalogue tools** in 12 domains (3.13), reached in the
+**Summary.** The catalogue has **290 catalogue tools** in 13 domains (3.13), reached in the
 agent profile through 4 gateway tools (2.1). Errors use 22 categories and 72 codes (1.8).
 Code layout and the kernel are specified in [architecture.md](architecture.md). The
 recommended agent profile costs about 4K tokens (measured: architecture.md 6).
@@ -28,7 +28,7 @@ listing, discovery, panel, evidence gating and bridge dispatch from that entry.
 | Field | Content |
 |---|---|
 | `name` | `nx_<verb>_<object>[_<qualifier>]` (1.2) |
-| `domain` | `session`, `parts_files`, `sketch`, `modeling`, `freeform`, `assembly`, `motion`, `inspection`, `drawing`, `sheet_metal`, `display`, `optimization` |
+| `domain` | `session`, `parts_files`, `sketch`, `modeling`, `freeform`, `assembly`, `cam`, `motion`, `inspection`, `drawing`, `sheet_metal`, `display`, `optimization` |
 | `effect` | `read`, `view`, `model`, `file` or `session` (1.3). One fixed value per tool, never dependent on arguments |
 | `label` | Static name, imperative, at most 48 characters ("Extrude sketch", "Measure distance"); discovery rows, undo-mark name, panel fallback |
 | `summary` | Panel line rendered from the arguments (template, per-variant templates or function), at most 60 characters rendered (`Extrude "profile" 10 mm`) |
@@ -700,26 +700,27 @@ Note: section views are edited with `nx_edit_section_view` and deleted with
 
 ### 3.13 Count
 
-The catalogue (`nx_mcp.core.catalogue`) has 269 tools; the 4 gateway tools of 2.1 are
+The catalogue (`nx_mcp.core.catalogue`) has 290 tools; the 4 gateway tools of 2.1 are
 served by the sidecar outside it.
 
 | Domain | Tools |
 |---|---|
 | assembly | 37 |
+| cam | 18 |
 | display | 21 |
 | drawing | 29 |
 | freeform | 33 |
-| inspection | 24 |
+| inspection | 25 |
 | modeling | 60 |
 | motion | 1 |
-| optimization | 7 |
-| parts_files | 22 |
+| optimization | 8 |
+| parts_files | 23 |
 | session | 16 |
 | sheet_metal | 8 |
 | sketch | 11 |
-| **Total** | **269** |
+| **Total** | **290** |
 
-Effects of the 269: 176 model, 58 read, 17 file, 9 session, 9 view.
+Effects of the 290: 189 model, 62 read, 20 file, 10 view, 9 session.
 
 Added after the design and listed only in the [tool reference](../tools.md), by domain:
 
@@ -796,6 +797,19 @@ Added after the design and listed only in the [tool reference](../tools.md), by 
   `nx_run_topology_study`, `nx_analyze_topology_study` (strength without lightening),
   `nx_get_topology_study`, `nx_set_topology_contour` (plot a solved study's result on its
   body, or capture it with its legend).
+- **cam** (domain added after the design, universal milling, drilling, and turning CAM):
+  `nx_get_cam_capabilities`, `nx_create_cam_setup`, `nx_get_cam_setup`,
+  `nx_create_cam_group`, `nx_edit_cam_group`, `nx_create_cam_tool`, `nx_edit_cam_tool`,
+  `nx_create_cam_mill_operation`, `nx_create_cam_turn_operation`,
+  `nx_edit_cam_operation`, `nx_delete_cam_objects`, `nx_set_cam_parent`,
+  `nx_update_cam_toolpath`, `nx_get_cam_operation`, `nx_check_cam_setup`,
+  `nx_run_cam_replay`, `nx_export_cam_clsf`, `nx_export_cam_nc`. **Addressing exception:**
+  CAM groups, tools, and operations are addressed by their unique CAM name inside the
+  work part's `CAMSetup` (matching NX's CAM navigator trees and `FindObject`), while CAD
+  part/blank/check bodies and cut/hole faces use standard opaque `Ref` IDs. All CAM
+  `model` tools use `invalidates="deleted"` so CAD face/body references remain valid across
+  CAM steps. `nx_export_cam_nc` is locked by default and requires both
+  `NX_MCP_ENABLE_POSTPROCESS=1` and `confirm="I accept unverified NC output"`.
 
 Biggest merges: sketch curves and constraints (32 → 11), inventories into
 `nx_list_objects` (15 → 1), drawing views (5 → 1), drawing dimensions (4 → 1),

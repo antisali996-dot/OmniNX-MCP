@@ -3,13 +3,13 @@
 Generated from the catalogue (`nx_mcp.core.catalogue`) with the acceptance evidence in `src/nx_mcp/evidence/`; do not edit this table by hand.
 Run `python scripts/generate_capability_matrix.py` to regenerate, or add `--check` to detect drift.
 
-Canonical SHA-256 (catalogue evidence): `18254bc2033b4e46ed30803a65de635eaf0951465bf1d49bde1a1c205e595074`.
+Canonical SHA-256 (catalogue evidence): `c3a6ab8b142fed358d79a12cbfdd5878c390514c0d22daefbdeb81f5ea03d05a`.
 
 These labels report recorded evidence, not certification or independent verification of its claims. A catalogue tool is Native-tested when the acceptance runner recorded machine-checked scenario evidence for an NX build (listed per variant); only that scope and build are covered. Without it the tool is Experimental, hidden from discovery and refused in production.
 
 | Tool classification | Count |
 | --- | ---: |
-| Native-tested | 271 |
+| Native-tested | 289 |
 | Experimental | 1 |
 
 ## Catalogue tools
@@ -25,6 +25,7 @@ These labels report recorded evidence, not certification or independent verifica
 | nx_analyze_topology_study | Native-tested | optimization | model | v2406: tested; 39 checks in acceptance/optimization/strength.json |
 | nx_cancel_operation | Native-tested | session | session | v2406: tested; 62 checks in acceptance/session/status_operations.json |
 | nx_capture_view | Native-tested | display | view | v2406: tested; 65 checks in acceptance/display/natural_args.json |
+| nx_check_cam_setup | Native-tested | cam | read | v2412: tested; 82 checks in acceptance/cam/milling.json |
 | nx_check_continuity | Native-tested | inspection | read | v2406: tested; 140 checks in acceptance/inspection/analysis.json |
 | nx_check_drawing_changes | Native-tested | drawing | read | v2406: tested; 30 checks in acceptance/drawing/drawing_compare.json |
 | nx_check_face_continuity | Native-tested | inspection | read | v2406: tested; 61 checks in acceptance/inspection/surface_quality.json |
@@ -43,6 +44,11 @@ These labels report recorded evidence, not certification or independent verifica
 | nx_create_bounded_plane | Native-tested | freeform | model | v2406: tested; 31 checks in acceptance/freeform/bounded.json |
 | nx_create_bridge_curve | Native-tested | freeform | model | v2406: tested; 91 checks in acceptance/freeform/curve_edit.json |
 | nx_create_bridge_surface | Native-tested | freeform | model | v2406: all variants; 41 checks in acceptance/freeform/surface_checks.json |
+| nx_create_cam_group | Native-tested | cam | model | v2412: all variants; 40 checks in acceptance/cam/turning.json |
+| nx_create_cam_mill_operation | Native-tested | cam | model | v2412: all variants; 82 checks in acceptance/cam/milling.json |
+| nx_create_cam_setup | Native-tested | cam | model | v2412: tested; 82 checks in acceptance/cam/milling.json |
+| nx_create_cam_tool | Native-tested | cam | model | v2412: all variants; 40 checks in acceptance/cam/turning.json |
+| nx_create_cam_turn_operation | Native-tested | cam | model | v2412: all variants; 40 checks in acceptance/cam/turning.json |
 | nx_create_centerline | Native-tested | drawing | model | v2406: all variants; 20 checks in acceptance/drawing/symbols_centerlines.json |
 | nx_create_chamfer | Native-tested | modeling | model | v2406: all variants; 8 checks in acceptance/modeling/tangent_chain.json |
 | nx_create_checkpoint | Native-tested | session | session | v2406: tested; 41 checks in acceptance/session/undo_survives_load.json |
@@ -155,6 +161,7 @@ These labels report recorded evidence, not certification or independent verifica
 | nx_create_variational_sweep | Native-tested | modeling | model | v2406: tested; 9 checks in acceptance/modeling/sweep_guide_variational.json |
 | nx_create_wave_link | Native-tested | assembly | model | v2406: all variants; 79 checks in acceptance/assembly/wave_links.json |
 | nx_create_wrap_geometry | Native-tested | modeling | model | v2406: tested; 3 checks in acceptance/modeling/wrap_checks.json |
+| nx_delete_cam_objects | Native-tested | cam | model | v2412: tested; 82 checks in acceptance/cam/milling.json |
 | nx_delete_clearance_set | Native-tested | assembly | model | v2406: tested; 93 checks in acceptance/assembly/clearance_sets.json |
 | nx_delete_decal | Native-tested | display | model | v2406: tested; 74 checks in acceptance/display/visual_materials.json |
 | nx_delete_file | Native-tested | parts_files | file | v2406: tested; 21 checks in acceptance/parts_files/delete_file.json |
@@ -168,6 +175,9 @@ These labels report recorded evidence, not certification or independent verifica
 | nx_edit_arrangement | Native-tested | assembly | model | v2406: all variants; 40 checks in acceptance/assembly/assembly_cut.json |
 | nx_edit_assembly_constraint | Native-tested | assembly | model | v2406: tested; 82 checks in acceptance/assembly/constraints.json |
 | nx_edit_blend_order | Native-tested | modeling | model | v2406: tested; 15 checks in acceptance/modeling/sync_blends.json |
+| nx_edit_cam_group | Native-tested | cam | model | v2412: all variants; 40 checks in acceptance/cam/turning.json |
+| nx_edit_cam_operation | Native-tested | cam | model | v2412: all variants; 40 checks in acceptance/cam/turning.json |
+| nx_edit_cam_tool | Native-tested | cam | model | v2412: tested; 82 checks in acceptance/cam/milling.json |
 | nx_edit_component | Native-tested | assembly | model | v2406: tested; 42 checks in acceptance/assembly/new_component.json |
 | nx_edit_component_group | Native-tested | assembly | model | v2406: tested; 99 checks in acceptance/assembly/weight_management.json |
 | nx_edit_component_pattern | Native-tested | assembly | model | v2406: tested; 109 checks in acceptance/assembly/patterns.json |
@@ -185,6 +195,8 @@ These labels report recorded evidence, not certification or independent verifica
 | nx_edit_sketch_curves | Native-tested | sketch | model | v2406: all variants; 52 checks in acceptance/sketch/sketch_natural_ops.json |
 | nx_export_assembly | Native-tested | parts_files | file | v2406: all variants; 15 checks in acceptance/parts_files/subfolder_components.json |
 | nx_export_bend_list | Native-tested | sheet_metal | file | v2406: tested; 43 checks in acceptance/sheet_metal/default_followers.json |
+| nx_export_cam_clsf | Native-tested | cam | file | v2412: tested; 82 checks in acceptance/cam/milling.json |
+| nx_export_cam_nc | Native-tested | cam | file | v2412: tested; 7 checks in acceptance/cam/output.json |
 | nx_export_drawing | Native-tested | drawing | file | v2406: tested; 19 checks in acceptance/drawing/out_of_date_views.json |
 | nx_export_explosion_animation | Native-tested | assembly | file | v2406: tested; 184 checks in acceptance/assembly/explosions.json |
 | nx_export_expressions | Native-tested | modeling | file | v2406: tested; 70 checks in acceptance/modeling/expression_files.json |
@@ -200,6 +212,9 @@ These labels report recorded evidence, not certification or independent verifica
 | nx_get_appearance | Native-tested | display | read | v2406: tested; 69 checks in acceptance/display/natural_values.json |
 | nx_get_attributes | Native-tested | parts_files | read | v2406: tested; 182 checks in acceptance/parts_files/attributes.json |
 | nx_get_bend_list | Native-tested | sheet_metal | read | v2406: tested; 43 checks in acceptance/sheet_metal/default_followers.json |
+| nx_get_cam_capabilities | Native-tested | cam | read | v2412: tested; 7 checks in acceptance/cam/output.json |
+| nx_get_cam_operation | Native-tested | cam | read | v2412: tested; 82 checks in acceptance/cam/milling.json |
+| nx_get_cam_setup | Native-tested | cam | read | v2412: tested; 82 checks in acceptance/cam/milling.json |
 | nx_get_camera | Native-tested | display | read | v2406: tested; 54 checks in acceptance/display/view_directions.json |
 | nx_get_dimension | Native-tested | drawing | read | v2406: tested; 26 checks in acceptance/drawing/get_dimension.json |
 | nx_get_drawing_table | Native-tested | drawing | read | v2406: tested; 57 checks in acceptance/drawing/title_block.json |
@@ -250,6 +265,7 @@ These labels report recorded evidence, not certification or independent verifica
 | nx_restore_checkpoint | Native-tested | session | model | v2406: tested; 41 checks in acceptance/session/undo_survives_load.json |
 | nx_restore_display | Native-tested | display | view | v2406: tested; 58 checks in acceptance/display/visibility_assembly.json |
 | nx_run_batch | Native-tested | session | model | v2406: tested; 43 checks in acceptance/session/run_batch.json |
+| nx_run_cam_replay | Native-tested | cam | view | v2412: tested; 82 checks in acceptance/cam/milling.json |
 | nx_run_clearance_set | Native-tested | assembly | model | v2406: tested; 93 checks in acceptance/assembly/clearance_sets.json |
 | nx_run_motion_sweep | Native-tested | motion | read | v2406: all variants; 38 checks in acceptance/motion/steering_linkage.json |
 | nx_run_topology_study | Native-tested | optimization | model | v2406: tested; 108 checks in acceptance/optimization/contour.json |
@@ -258,6 +274,7 @@ These labels report recorded evidence, not certification or independent verifica
 | nx_set_appearance | Native-tested | display | view | v2406: tested; 69 checks in acceptance/display/natural_values.json |
 | nx_set_arrangement_component | Native-tested | assembly | model | v2406: tested; 40 checks in acceptance/assembly/assembly_cut.json |
 | nx_set_attributes | Native-tested | parts_files | model | v2406: tested; 44 checks in acceptance/parts_files/parts_checks.json |
+| nx_set_cam_parent | Native-tested | cam | model | v2412: tested; 82 checks in acceptance/cam/milling.json |
 | nx_set_camera | Native-tested | display | view | v2406: tested; 54 checks in acceptance/display/view_directions.json |
 | nx_set_component_deformation | Native-tested | assembly | model | v2406: tested; 83 checks in acceptance/assembly/deformable.json |
 | nx_set_component_mass | Native-tested | assembly | model | v2406: tested; 99 checks in acceptance/assembly/weight_management.json |
@@ -285,6 +302,7 @@ These labels report recorded evidence, not certification or independent verifica
 | nx_undo_operation | Native-tested | session | model | v2406: tested; 41 checks in acceptance/session/undo_survives_load.json |
 | nx_update_annotations | Native-tested | drawing | model | v2406: tested; 8 checks in acceptance/drawing/update_annotations.json |
 | nx_update_assembly | Native-tested | assembly | model | v2406: tested; 29 checks in acceptance/assembly/update_assembly.json |
+| nx_update_cam_toolpath | Native-tested | cam | model | v2412: tested; 82 checks in acceptance/cam/milling.json |
 | nx_update_kf_rules | Native-tested | parts_files | model | v2406: tested; 56 checks in acceptance/parts_files/kf_rules.json |
 | nx_update_model | Native-tested | modeling | model | v2406: tested; 18 checks in acceptance/modeling/update_model.json |
 | nx_upload_file | Native-tested | parts_files | file | v2406: tested; 66 checks in acceptance/parts_files/upload_file.json |

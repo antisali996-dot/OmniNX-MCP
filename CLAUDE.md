@@ -22,7 +22,7 @@ authenticated loopback bridge. Design of record: `docs/design/architecture.md`
   switching, units.
 - `domains/<domain>/`: every public tool, one `@tool` function each (session,
   parts_files, sketch, modeling, freeform, assembly, motion, inspection, drawing,
-  sheet_metal, display, optimization).
+  sheet_metal, display, optimization, cam).
 - `host/dispatch.py` -> `core/kernel.py`, with `host/services.py` (`NXServices`),
   `host/quiet.py` (no NX prompts), `host/dialogs.py` (modal dialogs) and
   `host/heartbeat.py` (NX-free: the sidecar's view of a busy or hung NX).

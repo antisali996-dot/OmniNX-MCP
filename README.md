@@ -1,15 +1,16 @@
-# NX MCP Server
+# OmniNX-MCP (Siemens NX CAD/CAM MCP Server)
 
-Let an AI assistant (Claude Code, Codex or any MCP client) model, inspect and draw in
+Let an AI assistant (Claude Code, Codex or any MCP client) model, inspect, machine and draw in
 Siemens NX on Windows: parts, sketches, curves, features, synchronous edits and body
 repair, freeform surfaces, sheet metal, assemblies (arrangements, clearance sets,
 weight and centre of gravity), motion, topology optimization and strength checks,
 measurements and surface analysis, drawings, part families, Knowledge Fusion rules,
-render materials and decals, and exports (STEP, PDF, DXF/DWG and more). You keep
-working in NX while the agent works next to you.
+render materials and decals, CAM machining (milling, drilling, turning, toolpath
+verification/replay, CLSF and safety-locked NC postprocessing), and exports (STEP,
+PDF, DXF/DWG and more). You keep working in NX while the agent works next to you.
 
-Tested on NX 2406; NX 2412 to 2606 are expected to work (see
-[Supported NX versions](#supported-nx-versions)). The full list of tools (269) is in
+Tested on NX 2406 (CAD) and NX 2412 (CAM); NX 2412 to 2606 are expected to work (see
+[Supported NX versions](#supported-nx-versions)). The full list of tools (290) is in
 [docs/tools.md](docs/tools.md).
 
 ## 1. Install
@@ -17,8 +18,8 @@ Tested on NX 2406; NX 2412 to 2606 are expected to work (see
 You need Git and Python 3.10 or newer. In a terminal:
 
 ```powershell
-git clone https://github.com/skyf0l/siemens-nx-mcp.git
-cd siemens-nx-mcp
+git clone https://github.com/antisali996-dot/OmniNX-MCP.git
+cd OmniNX-MCP
 python -m venv .venv
 .venv\Scripts\pip install -e .
 ```
@@ -161,6 +162,7 @@ Codex), and for NX where noted.
 | `NX_MCP_WORKSPACE` | Another workspace folder. Set the same value for NX and the client |
 | `NX_MCP_SURFACE` | `full` shows every NX tool to the client directly (more context, fewer steps); default `agent` |
 | `NX_MCP_BRIDGE_DESCRIPTOR` | Only for a non-standard setup: the bridge file NX writes (for NX, `NX_MCP_UI_DESCRIPTOR` sets where it writes it) |
+| `NX_MCP_ENABLE_POSTPROCESS` | Set to `1` on the NX host to unlock `nx_export_cam_nc` (also requires explicit `confirm="I accept unverified NC output"` per call); disabled by default |
 
 ## For developers
 
@@ -180,6 +182,8 @@ product in one NX: [docs/guides/multi-agent-builds.md](docs/guides/multi-agent-b
 
 ## License and credits
 
-MIT. Based on [DreamEnding/NX_MCP](https://github.com/DreamEnding/NX_MCP) and its fork
-[xuio/NX_MCP](https://github.com/xuio/NX_MCP); now an independent project, with
-their commits kept in its history.
+MIT. Built upon [skyf0l/siemens-nx-mcp](https://github.com/skyf0l/siemens-nx-mcp)
+(which builds on [DreamEnding/NX_MCP](https://github.com/DreamEnding/NX_MCP) and
+[xuio/NX_MCP](https://github.com/xuio/NX_MCP)), extended with a universal 18-tool CAM
+domain (milling, drilling, turning, verification/replay, CLSF & safety-locked NC
+postprocessing), zh-CN control panel UI, and NX 2412 live acceptance evidence.
