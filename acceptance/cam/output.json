@@ -1,0 +1,20 @@
+{
+  "covers": {
+    "nx_get_cam_capabilities": [],
+    "nx_export_cam_nc": []
+  },
+  "fixture": null,
+  "part": "new",
+  "steps": [
+    {"call": "nx_create_part", "setup": true, "args": {"path": "$part", "units": "mm", "display": true}},
+    {"call": "nx_get_cam_capabilities", "args": {},
+     "expect": {"data.has_setup": false, "data.postprocess_enabled": false}},
+    {"call": "nx_create_cam_setup", "setup": true, "args": {"template": "mill_planar"}},
+    {"call": "nx_get_cam_capabilities", "args": {"template": "turning"},
+     "expect": {"data.has_setup": true, "data.template_types": {"contains": "turning"},
+                "data.subtypes.turning.operation": {"contains": "ROUGH_TURN"}}},
+    {"call": "nx_export_cam_nc",
+     "args": {"path": "$run/locked.nc", "postprocessor": "mill3axis", "confirm": "I accept unverified NC output"},
+     "expect": {"error.code": "NX_UNSUPPORTED_OPTION", "mutation_outcome": "not_started"}}
+  ]
+}

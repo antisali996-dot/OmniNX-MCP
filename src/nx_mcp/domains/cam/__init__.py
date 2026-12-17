@@ -1,0 +1,1 @@
+"""NX manufacturing (CAM) domain."""

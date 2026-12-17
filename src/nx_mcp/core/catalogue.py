@@ -85,6 +85,7 @@ GEOMETRY_DOMAINS = frozenset({"modeling", "sketch", "freeform", "sheet_metal", "
 # Alphabetical: the order nx_find_tools lists them in.
 Domain = Literal[
     "assembly",
+    "cam",
     "display",
     "drawing",
     "freeform",

@@ -1,0 +1,377 @@
+{
+  "format": 2,
+  "scenario": "acceptance/cam/milling.json",
+  "scenario_sha256": "b0a3a8313230b9b4637d761e9c239d1dc43a97e5a9ae715d9b66cf7a7d9bca72",
+  "domain": "cam",
+  "covers": {
+    "nx_create_cam_setup": [],
+    "nx_get_cam_setup": [],
+    "nx_create_cam_group": [
+      "program",
+      "method",
+      "mcs",
+      "workpiece"
+    ],
+    "nx_edit_cam_group": [
+      "method",
+      "mcs",
+      "workpiece"
+    ],
+    "nx_create_cam_tool": [
+      "flat_mill",
+      "ball_mill",
+      "bull_nose",
+      "face_mill",
+      "chamfer_mill",
+      "drill",
+      "spot_drill"
+    ],
+    "nx_edit_cam_tool": [],
+    "nx_create_cam_mill_operation": [
+      "face",
+      "cavity",
+      "floor_wall",
+      "zlevel",
+      "contour_area",
+      "spot_drill",
+      "drill"
+    ],
+    "nx_edit_cam_operation": [
+      "mill",
+      "drill"
+    ],
+    "nx_update_cam_toolpath": [],
+    "nx_get_cam_operation": [],
+    "nx_check_cam_setup": [],
+    "nx_set_cam_parent": [],
+    "nx_delete_cam_objects": [],
+    "nx_run_cam_replay": [],
+    "nx_export_cam_clsf": []
+  },
+  "nx_version": "v2412",
+  "nx_build": "2412.4001",
+  "sources": {
+    "nx_create_cam_setup": "9ae80f7963a1d0efabec7338553bda0abd1e5bf4bd59d6b01995938d80a01575",
+    "nx_get_cam_setup": "9ae80f7963a1d0efabec7338553bda0abd1e5bf4bd59d6b01995938d80a01575",
+    "nx_create_cam_group": "758420dd9ec115a3a79b244d90098bde98cd1d560e5b27fa228b9864f45ed6aa",
+    "nx_edit_cam_group": "758420dd9ec115a3a79b244d90098bde98cd1d560e5b27fa228b9864f45ed6aa",
+    "nx_create_cam_tool": "417e167504864d44d9e12202b0dd348e693d2ca7264f4d240e8c7ad42a75b4f6",
+    "nx_edit_cam_tool": "417e167504864d44d9e12202b0dd348e693d2ca7264f4d240e8c7ad42a75b4f6",
+    "nx_create_cam_mill_operation": "b4c1f5bdc660b40882b73b2276a3005e86f272b01000e9de99d982106d373f63",
+    "nx_edit_cam_operation": "b4c1f5bdc660b40882b73b2276a3005e86f272b01000e9de99d982106d373f63",
+    "nx_update_cam_toolpath": "dab00a8fb1dc49c058d883b02ae27d4b63812635ee7adde405f4f7e6128135d9",
+    "nx_get_cam_operation": "dab00a8fb1dc49c058d883b02ae27d4b63812635ee7adde405f4f7e6128135d9",
+    "nx_check_cam_setup": "dab00a8fb1dc49c058d883b02ae27d4b63812635ee7adde405f4f7e6128135d9",
+    "nx_set_cam_parent": "bfb59c4c6773c486256e64a0bfcff4ad533945de3a3bac8a0ae885b03e8849cf",
+    "nx_delete_cam_objects": "bfb59c4c6773c486256e64a0bfcff4ad533945de3a3bac8a0ae885b03e8849cf",
+    "nx_run_cam_replay": "dab00a8fb1dc49c058d883b02ae27d4b63812635ee7adde405f4f7e6128135d9",
+    "nx_export_cam_clsf": "027234fd090247a50b19e4e58b969cbdaa086f48b9732300afa34348c678318f"
+  },
+  "recorded": "2026-12-17T14:25:01Z",
+  "passed": true,
+  "checks": 82,
+  "failed_checks": 0,
+  "steps": [
+    {
+      "index": 1,
+      "call": "nx_create_part",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 2,
+      "call": "nx_create_primitive",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 3,
+      "call": "nx_create_primitive",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 4,
+      "call": "nx_create_primitive",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 5,
+      "call": "nx_find_geometry",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 6,
+      "call": "nx_find_geometry",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 7,
+      "call": "nx_create_cam_setup",
+      "setup": false,
+      "passed": true,
+      "checks": 3
+    },
+    {
+      "index": 8,
+      "call": "nx_create_cam_group",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 9,
+      "call": "nx_create_cam_group",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 10,
+      "call": "nx_create_cam_group",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 11,
+      "call": "nx_edit_cam_group",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 12,
+      "call": "nx_create_cam_group",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 13,
+      "call": "nx_edit_cam_group",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 14,
+      "call": "nx_create_cam_group",
+      "setup": false,
+      "passed": true,
+      "checks": 3
+    },
+    {
+      "index": 15,
+      "call": "nx_edit_cam_group",
+      "setup": false,
+      "passed": true,
+      "checks": 3
+    },
+    {
+      "index": 16,
+      "call": "nx_create_cam_tool",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 17,
+      "call": "nx_create_cam_tool",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 18,
+      "call": "nx_create_cam_tool",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 19,
+      "call": "nx_create_cam_tool",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 20,
+      "call": "nx_create_cam_tool",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 21,
+      "call": "nx_create_cam_tool",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 22,
+      "call": "nx_create_cam_tool",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 23,
+      "call": "nx_create_cam_tool",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 24,
+      "call": "nx_edit_cam_tool",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 25,
+      "call": "nx_create_cam_mill_operation",
+      "setup": false,
+      "passed": true,
+      "checks": 5
+    },
+    {
+      "index": 26,
+      "call": "nx_create_cam_mill_operation",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 27,
+      "call": "nx_create_cam_mill_operation",
+      "setup": false,
+      "passed": true,
+      "checks": 3
+    },
+    {
+      "index": 28,
+      "call": "nx_create_cam_mill_operation",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 29,
+      "call": "nx_create_cam_mill_operation",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 30,
+      "call": "nx_create_cam_mill_operation",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 31,
+      "call": "nx_create_cam_mill_operation",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 32,
+      "call": "nx_create_cam_mill_operation",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 33,
+      "call": "nx_edit_cam_operation",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 34,
+      "call": "nx_edit_cam_operation",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 35,
+      "call": "nx_update_cam_toolpath",
+      "setup": false,
+      "passed": true,
+      "checks": 3
+    },
+    {
+      "index": 36,
+      "call": "nx_get_cam_operation",
+      "setup": false,
+      "passed": true,
+      "checks": 3
+    },
+    {
+      "index": 37,
+      "call": "nx_get_cam_setup",
+      "setup": false,
+      "passed": true,
+      "checks": 1
+    },
+    {
+      "index": 38,
+      "call": "nx_check_cam_setup",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 39,
+      "call": "nx_run_cam_replay",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 40,
+      "call": "nx_export_cam_clsf",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 41,
+      "call": "nx_set_cam_parent",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 42,
+      "call": "nx_delete_cam_objects",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 43,
+      "call": "nx_check_cam_setup",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    }
+  ]
+}

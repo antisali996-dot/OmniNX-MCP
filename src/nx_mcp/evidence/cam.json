@@ -1,0 +1,243 @@
+{
+  "nx_check_cam_setup": {
+    "v2412": {
+      "checks": 82,
+      "nx_build": "2412.4001",
+      "recorded": "2026-12-17T14:25:01Z",
+      "scenario": "acceptance/cam/milling.json",
+      "scenario_sha256": "b0a3a8313230b9b4637d761e9c239d1dc43a97e5a9ae715d9b66cf7a7d9bca72",
+      "source_sha256": "dab00a8fb1dc49c058d883b02ae27d4b63812635ee7adde405f4f7e6128135d9",
+      "variants": []
+    }
+  },
+  "nx_create_cam_group": {
+    "v2412": {
+      "checks": 40,
+      "nx_build": "2412.4001",
+      "recorded": "2026-12-17T14:25:42Z",
+      "scenario": "acceptance/cam/turning.json",
+      "scenario_sha256": "3d56d7439be3edea6532c002136a19d93082fb76a49e2ac05ce9647fc8341861",
+      "source_sha256": "758420dd9ec115a3a79b244d90098bde98cd1d560e5b27fa228b9864f45ed6aa",
+      "variants": [
+        "avoidance",
+        "mcs",
+        "method",
+        "program",
+        "workpiece"
+      ]
+    }
+  },
+  "nx_create_cam_mill_operation": {
+    "v2412": {
+      "checks": 82,
+      "nx_build": "2412.4001",
+      "recorded": "2026-12-17T14:25:01Z",
+      "scenario": "acceptance/cam/milling.json",
+      "scenario_sha256": "b0a3a8313230b9b4637d761e9c239d1dc43a97e5a9ae715d9b66cf7a7d9bca72",
+      "source_sha256": "b4c1f5bdc660b40882b73b2276a3005e86f272b01000e9de99d982106d373f63",
+      "variants": [
+        "cavity",
+        "contour_area",
+        "drill",
+        "face",
+        "floor_wall",
+        "spot_drill",
+        "zlevel"
+      ]
+    }
+  },
+  "nx_create_cam_setup": {
+    "v2412": {
+      "checks": 82,
+      "nx_build": "2412.4001",
+      "recorded": "2026-12-17T14:25:01Z",
+      "scenario": "acceptance/cam/milling.json",
+      "scenario_sha256": "b0a3a8313230b9b4637d761e9c239d1dc43a97e5a9ae715d9b66cf7a7d9bca72",
+      "source_sha256": "9ae80f7963a1d0efabec7338553bda0abd1e5bf4bd59d6b01995938d80a01575",
+      "variants": []
+    }
+  },
+  "nx_create_cam_tool": {
+    "v2412": {
+      "checks": 40,
+      "nx_build": "2412.4001",
+      "recorded": "2026-12-17T14:25:42Z",
+      "scenario": "acceptance/cam/turning.json",
+      "scenario_sha256": "3d56d7439be3edea6532c002136a19d93082fb76a49e2ac05ce9647fc8341861",
+      "source_sha256": "417e167504864d44d9e12202b0dd348e693d2ca7264f4d240e8c7ad42a75b4f6",
+      "variants": [
+        "ball_mill",
+        "bull_nose",
+        "chamfer_mill",
+        "drill",
+        "face_mill",
+        "flat_mill",
+        "groove",
+        "id_turn",
+        "od_turn",
+        "spot_drill",
+        "thread"
+      ]
+    }
+  },
+  "nx_create_cam_turn_operation": {
+    "v2412": {
+      "checks": 40,
+      "nx_build": "2412.4001",
+      "recorded": "2026-12-17T14:25:42Z",
+      "scenario": "acceptance/cam/turning.json",
+      "scenario_sha256": "3d56d7439be3edea6532c002136a19d93082fb76a49e2ac05ce9647fc8341861",
+      "source_sha256": "b4c1f5bdc660b40882b73b2276a3005e86f272b01000e9de99d982106d373f63",
+      "variants": [
+        "center_drill",
+        "facing",
+        "finish",
+        "groove",
+        "part_off",
+        "rough",
+        "thread"
+      ]
+    }
+  },
+  "nx_delete_cam_objects": {
+    "v2412": {
+      "checks": 82,
+      "nx_build": "2412.4001",
+      "recorded": "2026-12-17T14:25:01Z",
+      "scenario": "acceptance/cam/milling.json",
+      "scenario_sha256": "b0a3a8313230b9b4637d761e9c239d1dc43a97e5a9ae715d9b66cf7a7d9bca72",
+      "source_sha256": "bfb59c4c6773c486256e64a0bfcff4ad533945de3a3bac8a0ae885b03e8849cf",
+      "variants": []
+    }
+  },
+  "nx_edit_cam_group": {
+    "v2412": {
+      "checks": 40,
+      "nx_build": "2412.4001",
+      "recorded": "2026-12-17T14:25:42Z",
+      "scenario": "acceptance/cam/turning.json",
+      "scenario_sha256": "3d56d7439be3edea6532c002136a19d93082fb76a49e2ac05ce9647fc8341861",
+      "source_sha256": "758420dd9ec115a3a79b244d90098bde98cd1d560e5b27fa228b9864f45ed6aa",
+      "variants": [
+        "avoidance",
+        "mcs",
+        "method",
+        "workpiece"
+      ]
+    }
+  },
+  "nx_edit_cam_operation": {
+    "v2412": {
+      "checks": 40,
+      "nx_build": "2412.4001",
+      "recorded": "2026-12-17T14:25:42Z",
+      "scenario": "acceptance/cam/turning.json",
+      "scenario_sha256": "3d56d7439be3edea6532c002136a19d93082fb76a49e2ac05ce9647fc8341861",
+      "source_sha256": "b4c1f5bdc660b40882b73b2276a3005e86f272b01000e9de99d982106d373f63",
+      "variants": [
+        "drill",
+        "mill",
+        "turn"
+      ]
+    }
+  },
+  "nx_edit_cam_tool": {
+    "v2412": {
+      "checks": 82,
+      "nx_build": "2412.4001",
+      "recorded": "2026-12-17T14:25:01Z",
+      "scenario": "acceptance/cam/milling.json",
+      "scenario_sha256": "b0a3a8313230b9b4637d761e9c239d1dc43a97e5a9ae715d9b66cf7a7d9bca72",
+      "source_sha256": "417e167504864d44d9e12202b0dd348e693d2ca7264f4d240e8c7ad42a75b4f6",
+      "variants": []
+    }
+  },
+  "nx_export_cam_clsf": {
+    "v2412": {
+      "checks": 82,
+      "nx_build": "2412.4001",
+      "recorded": "2026-12-17T14:25:01Z",
+      "scenario": "acceptance/cam/milling.json",
+      "scenario_sha256": "b0a3a8313230b9b4637d761e9c239d1dc43a97e5a9ae715d9b66cf7a7d9bca72",
+      "source_sha256": "027234fd090247a50b19e4e58b969cbdaa086f48b9732300afa34348c678318f",
+      "variants": []
+    }
+  },
+  "nx_export_cam_nc": {
+    "v2412": {
+      "checks": 7,
+      "nx_build": "2412.4001",
+      "recorded": "2026-12-17T14:07:16Z",
+      "scenario": "acceptance/cam/output.json",
+      "scenario_sha256": "fd55624c94293ef1def80ce5ced31e01ec043bfeb7d2bfec0d5c0b740b687408",
+      "source_sha256": "027234fd090247a50b19e4e58b969cbdaa086f48b9732300afa34348c678318f",
+      "variants": []
+    }
+  },
+  "nx_get_cam_capabilities": {
+    "v2412": {
+      "checks": 7,
+      "nx_build": "2412.4001",
+      "recorded": "2026-12-17T14:07:16Z",
+      "scenario": "acceptance/cam/output.json",
+      "scenario_sha256": "fd55624c94293ef1def80ce5ced31e01ec043bfeb7d2bfec0d5c0b740b687408",
+      "source_sha256": "9ae80f7963a1d0efabec7338553bda0abd1e5bf4bd59d6b01995938d80a01575",
+      "variants": []
+    }
+  },
+  "nx_get_cam_operation": {
+    "v2412": {
+      "checks": 82,
+      "nx_build": "2412.4001",
+      "recorded": "2026-12-17T14:25:01Z",
+      "scenario": "acceptance/cam/milling.json",
+      "scenario_sha256": "b0a3a8313230b9b4637d761e9c239d1dc43a97e5a9ae715d9b66cf7a7d9bca72",
+      "source_sha256": "dab00a8fb1dc49c058d883b02ae27d4b63812635ee7adde405f4f7e6128135d9",
+      "variants": []
+    }
+  },
+  "nx_get_cam_setup": {
+    "v2412": {
+      "checks": 82,
+      "nx_build": "2412.4001",
+      "recorded": "2026-12-17T14:25:01Z",
+      "scenario": "acceptance/cam/milling.json",
+      "scenario_sha256": "b0a3a8313230b9b4637d761e9c239d1dc43a97e5a9ae715d9b66cf7a7d9bca72",
+      "source_sha256": "9ae80f7963a1d0efabec7338553bda0abd1e5bf4bd59d6b01995938d80a01575",
+      "variants": []
+    }
+  },
+  "nx_run_cam_replay": {
+    "v2412": {
+      "checks": 82,
+      "nx_build": "2412.4001",
+      "recorded": "2026-12-17T14:25:01Z",
+      "scenario": "acceptance/cam/milling.json",
+      "scenario_sha256": "b0a3a8313230b9b4637d761e9c239d1dc43a97e5a9ae715d9b66cf7a7d9bca72",
+      "source_sha256": "dab00a8fb1dc49c058d883b02ae27d4b63812635ee7adde405f4f7e6128135d9",
+      "variants": []
+    }
+  },
+  "nx_set_cam_parent": {
+    "v2412": {
+      "checks": 82,
+      "nx_build": "2412.4001",
+      "recorded": "2026-12-17T14:25:01Z",
+      "scenario": "acceptance/cam/milling.json",
+      "scenario_sha256": "b0a3a8313230b9b4637d761e9c239d1dc43a97e5a9ae715d9b66cf7a7d9bca72",
+      "source_sha256": "bfb59c4c6773c486256e64a0bfcff4ad533945de3a3bac8a0ae885b03e8849cf",
+      "variants": []
+    }
+  },
+  "nx_update_cam_toolpath": {
+    "v2412": {
+      "checks": 82,
+      "nx_build": "2412.4001",
+      "recorded": "2026-12-17T14:25:01Z",
+      "scenario": "acceptance/cam/milling.json",
+      "scenario_sha256": "b0a3a8313230b9b4637d761e9c239d1dc43a97e5a9ae715d9b66cf7a7d9bca72",
+      "source_sha256": "dab00a8fb1dc49c058d883b02ae27d4b63812635ee7adde405f4f7e6128135d9",
+      "variants": []
+    }
+  }
+}

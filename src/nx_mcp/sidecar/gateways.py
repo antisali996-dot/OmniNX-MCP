@@ -98,6 +98,7 @@ FUZZY = 0.5
 # The empty-query overview names these first in each domain (others: alphabetical).
 KEY_TOOLS = {
     "assembly": ("nx_create_component", "nx_create_assembly_constraint", "nx_list_components"),
+    "cam": ("nx_create_cam_setup", "nx_create_cam_mill_operation", "nx_create_cam_turn_operation"),
     "display": ("nx_capture_view", "nx_set_camera", "nx_set_appearance"),
     "drawing": (
         "nx_create_drawing_sheet",
@@ -187,6 +188,13 @@ DOMAIN_WORDS = {
     "optimization": "optimization",
     "optimize": "optimization",
     "lightweight": "optimization",
+    "cam": "cam",
+    "machining": "cam",
+    "toolpath": "cam",
+    "milling": "cam",
+    "turning": "cam",
+    "lathe": "cam",
+    "cnc": "cam",
 }
 
 

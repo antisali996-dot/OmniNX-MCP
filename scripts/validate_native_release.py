@@ -43,6 +43,7 @@ DOMAINS = [
     "inspection",
     "display",
     "optimization",
+    "cam",
 ]
 
 

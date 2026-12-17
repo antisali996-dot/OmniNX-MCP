@@ -1,0 +1,57 @@
+{
+  "format": 2,
+  "scenario": "acceptance/cam/output.json",
+  "scenario_sha256": "fd55624c94293ef1def80ce5ced31e01ec043bfeb7d2bfec0d5c0b740b687408",
+  "domain": "cam",
+  "covers": {
+    "nx_get_cam_capabilities": [],
+    "nx_export_cam_nc": []
+  },
+  "nx_version": "v2412",
+  "nx_build": "2412.4001",
+  "sources": {
+    "nx_get_cam_capabilities": "9ae80f7963a1d0efabec7338553bda0abd1e5bf4bd59d6b01995938d80a01575",
+    "nx_export_cam_nc": "027234fd090247a50b19e4e58b969cbdaa086f48b9732300afa34348c678318f"
+  },
+  "recorded": "2026-12-17T14:07:16Z",
+  "passed": true,
+  "checks": 7,
+  "failed_checks": 0,
+  "steps": [
+    {
+      "index": 1,
+      "call": "nx_create_part",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 2,
+      "call": "nx_get_cam_capabilities",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 3,
+      "call": "nx_create_cam_setup",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 4,
+      "call": "nx_get_cam_capabilities",
+      "setup": false,
+      "passed": true,
+      "checks": 3
+    },
+    {
+      "index": 5,
+      "call": "nx_export_cam_nc",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    }
+  ]
+}
