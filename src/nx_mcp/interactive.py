@@ -84,6 +84,10 @@ NOTICE_SECONDS = 30  # A notice replaces the idle line this long.
 
 MODES = ("auto", "ask")
 MODE_LABELS = {"auto": "Auto", "ask": "Ask me first"}
+def _ui(english: str, chinese: str) -> str:
+    return chinese if os.environ.get("NX_MCP_UI_LANG") == "zh-CN" else english
+
+
 MODE_ALIASES = {"manual": "ask"}  # the old name of Ask me first
 STATUS_TOOL = "nx_get_status"  # the status read (domains/session/status.py)
 DEV_PYTHON = "nx_dev_python"  # a development snippet: no target part
@@ -172,7 +176,9 @@ def _running_tail(method):
     """Catalogue tools of cost light do not pause NX noticeably (arch. 3.3)."""
     from nx_mcp.host.dispatch import cost_of
 
-    return " — running" if cost_of(method) == "light" else " — running, NX may pause"
+    if cost_of(method) == "light":
+        return _ui(" — running", " — 正在执行")
+    return _ui(" — running, NX may pause", " — 正在执行，NX 可能暂时停顿")
 
 
 def _span(seconds):
@@ -248,6 +254,7 @@ NXOPEN_NAMESPACES = (
     "NXOpen.GeometricUtilities",
     "NXOpen.GeometricAnalysis",
     "NXOpen.Annotations",
+    "NXOpen.CAM",
     "NXOpen.DesignSimulation",
     "NXOpen.Assemblies",
     "NXOpen.Display",
@@ -374,14 +381,16 @@ class ControlPanel:
         self._class = cls
         if not self.user.RegisterClassW(ctypes.byref(cls)):
             raise ctypes.WinError(ctypes.get_last_error())
-        # Resizable (WS_THICKFRAME), opening at its minimum size: the activity list
-        # grows with the window, the buttons stay at the bottom and Stop bridge at
-        # the right, PAD_RIGHT inside the edge (_layout places every control).
+        # Resizable (WS_THICKFRAME) with minimize button (WS_MINIMIZEBOX) and taskbar
+        # button (WS_EX_APPWINDOW, replacing WS_EX_TOOLWINDOW which suppresses minimize),
+        # opening at its minimum size: the activity list grows with the window, the
+        # buttons stay at the bottom and Stop bridge at the right, PAD_RIGHT inside the
+        # edge (_layout places every control).
         self.hwnd = self.user.CreateWindowExW(
-            0x80,
+            0x00040000,
             cls.lpszClassName,
-            "NX MCP control",
-            0x10CC0000,
+            _ui("NX MCP control", "NX MCP 控制面板"),
+            0x10CE0000,
             40,
             60,
             MIN_WINDOW[0],
@@ -401,33 +410,33 @@ class ControlPanel:
 
         # Mode: (•) Auto ( ) Ask me first. BS_RADIOBUTTON (not auto): a click
         # only asks for the mode; the host sets the check marks.
-        self.mode_label = control("STATIC", "Mode:", 0x50000000)
+        self.mode_label = control("STATIC", _ui("Mode:", "模式："), 0x50000000)
         self.radios = {
-            "auto": control("BUTTON", "Auto", 0x50010004, 111),
-            "ask": control("BUTTON", "Ask me first", 0x50000004, 113),
+            "auto": control("BUTTON", _ui("Auto", "自动"), 0x50010004, 111),
+            "ask": control("BUTTON", _ui("Ask me first", "先确认"), 0x50000004, 113),
         }
         # One list, newest first: the running step (or idle line / request card) on
         # top, then recent activity. The title says the mode and what the agent does.
         # SS_LEFTNOWORDWRAP (0xC): an entry never wraps into the next one; a line too
         # long for a high-DPI font is clipped at the right edge instead.
-        self.label = control("STATIC", "Starting interactive bridge...", 0x5000000C)
+        self.label = control("STATIC", _ui("Starting interactive bridge...", "正在启动桥接…"), 0x5000000C)
         # Production only: the engineer allows the agent to change the work part
         # (a part the agent neither created nor opened). BS_CHECKBOX, hidden until
         # needed; the host owns the checked state (show_grant).
         self.grant = control("BUTTON", "", 0x40010002, ID_GRANT)
         # "Parts in use": the agent's parts, one line each; LBS_NOTIFY (double click),
         # WS_VSCROLL (a long list scrolls), LBS_NOINTEGRALHEIGHT (exact layout height).
-        self.parts_label = control("STATIC", "Parts in use", 0x50000000)
+        self.parts_label = control("STATIC", _ui("Parts in use", "正在使用的部件"), 0x50000000)
         self.parts = control("LISTBOX", "", 0x50A00101, ID_PARTS)
-        self.show_part = control("BUTTON", "Show part", 0x50010000, ID_SHOW_PART)
+        self.show_part = control("BUTTON", _ui("Show part", "显示部件"), 0x50010000, ID_SHOW_PART)
         self._parts_rows: list = []
         # The request card's answers replace "Open log" while the agent waits for
         # one. Stop sits apart so it is not hit by mistake.
-        self.run_once = control("BUTTON", "Run once", 0x40010000, ID_RUN_ONCE)
-        self.run_auto = control("BUTTON", "Run && switch to Auto", 0x40010000, ID_RUN_AUTO)
-        self.decline = control("BUTTON", "Not now", 0x40010000, ID_DECLINE)
-        self.open_log = control("BUTTON", "Open log", 0x50010000, ID_OPEN_LOG)
-        self.stop = control("BUTTON", "Stop bridge", 0x50010000, ID_STOP)
+        self.run_once = control("BUTTON", _ui("Run once", "执行一次"), 0x40010000, ID_RUN_ONCE)
+        self.run_auto = control("BUTTON", _ui("Run && switch to Auto", "执行并切换为自动模式"), 0x40010000, ID_RUN_AUTO)
+        self.decline = control("BUTTON", _ui("Not now", "暂不执行"), 0x40010000, ID_DECLINE)
+        self.open_log = control("BUTTON", _ui("Open log", "打开日志"), 0x50010000, ID_OPEN_LOG)
+        self.stop = control("BUTTON", _ui("Stop bridge", "停止桥接"), 0x50010000, ID_STOP)
         # The dialog font fits a full activity line; the default system font does not.
         self.line_height = 16
         try:
@@ -536,8 +545,9 @@ class ControlPanel:
                 elif ident == ID_STOP:
                     self.host.stop_requested = True
                 return 0
-            if msg == 0x0005:  # WM_SIZE: client width and height in lp
-                self._layout(lp & 0xFFFF, (lp >> 16) & 0xFFFF)
+            if msg == 0x0005:  # WM_SIZE: client width and height in lp (ignore SIZE_MINIMIZED=1)
+                if int(wp) != 1:
+                    self._layout(lp & 0xFFFF, (lp >> 16) & 0xFFFF)
                 return 0
             if msg == 0x0024:  # WM_GETMINMAXINFO: ptMinTrackSize is longs 6 and 7
                 info = ctypes.cast(lp, ctypes.POINTER(ctypes.c_long * 10)).contents
@@ -586,7 +596,7 @@ class ControlPanel:
         if grant is None:
             self.user.ShowWindow(self.grant, 0)
             return
-        self.user.SetWindowTextW(self.grant, f"Allow agent to change {grant['name'][:60]}")
+        self.user.SetWindowTextW(self.grant, _ui(f"Allow agent to change {grant['name'][:60]}", f"允许助手修改 {grant['name'][:60]}"))
         self.user.SendMessageW(self.grant, 0xF1, 1 if grant["granted"] else 0, 0)  # BM_SETCHECK
         self.user.ShowWindow(self.grant, 5)
 
@@ -970,9 +980,9 @@ class InteractiveHost:
         allow = not state["granted"]
         name = set_grant(self.services, allow)
         self._set_notice(
-            f"You allowed the agent to change {name}."
+            _ui(f"You allowed the agent to change {name}.", f"已允许助手修改 {name}。")
             if allow
-            else f"The agent may no longer change {name}."
+            else _ui(f"The agent may no longer change {name}.", f"已撤销助手对 {name} 的修改权限。")
         )
 
     # -- "Parts in use" ----------------------------------------------------------------
@@ -1016,7 +1026,7 @@ class InteractiveHost:
         """``[(part key, line)]`` of "Parts in use" (``activity.part_line``)."""
         from nx_mcp.activity import part_line
 
-        return [(row["key"], part_line(row)) for row in self.parts_in_use()]
+        return [(row["key"], part_line(row, chinese=os.environ.get("NX_MCP_UI_LANG") == "zh-CN")) for row in self.parts_in_use()]
 
     def _show_part(self, key):
         """The engineer clicked "Show part": activate that part's NX tab (undo marks
@@ -1028,9 +1038,9 @@ class InteractiveHost:
 
         part = target.part_by_key(self.services, key)
         if part is None:
-            self._set_notice("That part is no longer loaded.")
+            self._set_notice(_ui("That part is no longer loaded.", "该部件已卸载。"))
         elif self.engineer_busy():
-            self._set_notice("Finish your NX command first, then click Show part again.")
+            self._set_notice(_ui("Finish your NX command first, then click Show part again.", "请先完成当前 NX 命令，再点击“显示部件”。"))
         else:
             services = self.services
             tx = SimpleNamespace(
@@ -1042,9 +1052,9 @@ class InteractiveHost:
             )
             try:
                 kit_parts.activate(tx, part)
-                self._set_notice(f"Showing {target.file_name(part)} in its NX tab.")
+                self._set_notice(_ui(f"Showing {target.file_name(part)} in its NX tab.", f"已在 NX 选项卡中显示 {target.file_name(part)}。"))
             except Exception as exc:
-                self._set_notice(f"NX did not show {target.file_name(part)}: {exc}")
+                self._set_notice(_ui(f"NX did not show {target.file_name(part)}: {exc}", f"NX 无法显示 {target.file_name(part)}：{exc}"))
         try:
             self._parts_lines = self.parts_lines()
         except Exception as exc:
@@ -1158,27 +1168,31 @@ class InteractiveHost:
             return self._with_history(lines)
         if self.waiting_count:
             # The card shows one call; an answer applies to that call only.
-            lines = [f"▶ Agent wants to: {self.waiting_summary}"]
+            lines = [_ui(f"▶ Agent wants to: {self.waiting_summary}", f"▶ 助手请求执行：{self.waiting_summary}")]
             if self.waiting_intent:
-                lines.append(f"   “{self.waiting_intent}”  (agent's note)")
+                lines.append(_ui(f"   “{self.waiting_intent}”  (agent's note)", f"   “{self.waiting_intent}”（助手说明）"))
             left = max(0, int(self._hold_left()))
             more = self.waiting_count - 1
             scope = f" for this step ({more} more waiting)" if more else ""
-            lines.append(f"Answer within {left} s{scope}. Finish your current NX command first.")
+            scope_zh = f"（另有 {more} 项等待确认）" if more else ""
+            lines.append(_ui(
+                f"Answer within {left} s{scope}. Finish your current NX command first.",
+                f"请先完成当前 NX 命令，并在 {left} 秒内答复{scope_zh}。",
+            ))
             return "\n".join(lines)
         if self.busy_wait is not None:
             pending = self.busy_wait
             waited = int(time.monotonic() - (pending.seen_at or time.monotonic()))
-            head = f"⏸  Waiting until you finish your command ({waited} s): "
+            head = _ui(f"⏸  Waiting until you finish your command ({waited} s): ", f"⏸  等待你完成当前命令（已等待 {waited} 秒）：")
             lines = [head + _clip(self._summary_of(pending), LINE_WIDTH - len(head))]
             intent = pending.params.get("intent")
             if intent:
                 lines.append("    " + _clip(f"“{intent}”", LINE_WIDTH - 4))
             return self._with_history(lines)
         if self.mode == "ask":
-            idle = "·  Ask me first — agent steps wait for your OK here"
+            idle = _ui("·  Ask me first — agent steps wait for your OK here", "·  先确认 — 助手会等待你在此确认后再执行。")
         else:
-            idle = "·  Auto — you work in NX, agent steps run between your commands"
+            idle = _ui("·  Auto — you work in NX, agent steps run between your commands", "·  自动 — 你可继续使用 NX，助手会在命令间隙执行操作。")
         untested = self.untested_line()
         lines = [_clip(untested, LINE_WIDTH)] if untested else []
         return self._with_history([*lines, self._notice_line() or idle])
@@ -1196,28 +1210,28 @@ class InteractiveHost:
                 return None  # no NX services yet, or a tested build
             shown = evidence.build_label(build)
             if read_only_reason():
-                return f"⚠  {shown} is not yet tested with NX MCP: the agent may only read"
-            return f"⚠  {shown} is not yet tested with NX MCP: agent steps run unverified"
+                return _ui(f"⚠  {shown} is not yet tested with NX MCP: the agent may only read", f"⚠  NX MCP 尚未验证 {shown}，助手仅可读取。")
+            return _ui(f"⚠  {shown} is not yet tested with NX MCP: agent steps run unverified", f"⚠  NX MCP 尚未验证 {shown} 上的助手操作。")
         except Exception:
             return None
 
     def panel_state(self):
         """Body text, window title, the checked mode and the request card's buttons."""
-        product = "NX MCP DEV" if self.dev else "NX MCP"
-        label = MODE_LABELS.get(self.mode, self.mode)
+        product = _ui("NX MCP DEV", "NX MCP 开发模式") if self.dev else "NX MCP"
+        label = _ui(MODE_LABELS.get(self.mode, self.mode), {"auto": "自动", "ask": "先确认"}.get(self.mode, self.mode))
         waiting = bool(self.waiting_count) or self.busy_wait is not None
         if self.running_method and self.blocked_by is not None:
-            title = f"{product} — an NX dialog waits for your answer"
+            title = _ui(f"{product} — an NX dialog waits for your answer", f"{product} — NX 对话框等待你的答复")
         elif self.mode == "ask" and self.waiting_count:
-            title = f"{product} — Agent is waiting"
+            title = _ui(f"{product} — Agent is waiting", f"{product} — 助手等待确认")
         elif self.running_method:
-            title = f"{product} — {label} · agent step running"
+            title = _ui(f"{product} — {label} · agent step running", f"{product} — {label} · 助手正在执行")
         elif waiting:
-            title = f"{product} — {label} · agent waiting for you"
+            title = _ui(f"{product} — {label} · agent waiting for you", f"{product} — {label} · 助手正在等待")
         else:
             title = f"{product} — {label}"
         if self.untested_line():
-            title += " · untested NX build"
+            title += _ui(" · untested NX build", " · 未验证的 NX 版本")
         # Only Ask me first holds calls for an answer: Auto never shows a card.
         card = "ask" if self.waiting_count and not self.requested_mode else None
         return self.panel_text(), title, self.requested_mode or self.mode, card
@@ -1704,7 +1718,10 @@ class InteractiveHost:
         waited = (
             f" for {_span(int(time.time() - since))}" if isinstance(since, (int, float)) else ""
         )
-        title = blocked.get("title") or "an NX dialog"
+        title = blocked.get("title") or _ui("an NX dialog", "NX 对话框")
+        if _ui(False, True):
+            elapsed = f"（已等待 {int(time.time() - since)} 秒）" if isinstance(since, (int, float)) else ""
+            return f"⚠  NX 等待你答复“{title}”{elapsed}，助手操作已暂停。"
         return f"⚠  NX waits{waited} for your answer to “{title}”: agent steps are blocked"
 
     def show_alert(self):
@@ -2044,7 +2061,7 @@ class InteractiveHost:
         blocked = self._open_dialog_error(alerts_only=True)
         if blocked is not None:
             self.dispatcher.reject_where(lambda p: id(p) in ids, blocked)
-            self._set_notice("An agent step was not run: an NX dialog waits for your answer.")
+            self._set_notice(_ui("An agent step was not run: an NX dialog waits for your answer.", "助手未执行操作，NX 对话框正在等待你的答复。"))
             self.busy_wait = None
             return False
         expired = {id(p) for p in pending_calls if now - p.seen_at >= BUSY_WAIT_SECONDS}
@@ -2053,7 +2070,7 @@ class InteractiveHost:
             error = self._open_dialog_error()
             if error is not None:
                 self._set_notice(
-                    f"An agent step was not run: an NX dialog waited for your answer for {span}."
+                    _ui(f"An agent step was not run: an NX dialog waited for your answer for {span}.", f"助手未执行操作，NX 对话框等待答复超过 {BUSY_WAIT_SECONDS} 秒。")
                 )
             else:
                 error = NXError(
@@ -2062,7 +2079,7 @@ class InteractiveHost:
                     "not run. Retry later, or ask in chat when NX is free.",
                     retryable=True,
                 )
-                self._set_notice(f"An agent step was not run: you were busy in NX for {span}.")
+                self._set_notice(_ui(f"An agent step was not run: you were busy in NX for {span}.", f"助手未执行操作，当前 NX 命令已占用超过 {BUSY_WAIT_SECONDS} 秒。"))
             self.dispatcher.reject_where(lambda p: id(p) in expired, error)
             self.busy_wait = None
             return False
@@ -2091,7 +2108,7 @@ class InteractiveHost:
                     "or ask them to answer the request on the NX MCP panel.",
                     retryable=True,
                 ),
-                f"The agent's request expired after {HOLD_SECONDS} s without an answer.",
+                _ui(f"The agent's request expired after {HOLD_SECONDS} s without an answer.", f"助手请求在等待 {HOLD_SECONDS} 秒后超时。"),
             )
             return
         self.waiting_count = len(waiting)
@@ -2132,7 +2149,7 @@ class InteractiveHost:
                     "The engineer chose 'Not now' in the NX MCP control window. "
                     "Ask in chat before requesting this again.",
                 ),
-                "You declined the agent's request.",
+                _ui("You declined the agent's request.", "你拒绝了助手的请求。"),
             )
             return
         for pending in self.card:  # the shown call only
@@ -2238,12 +2255,12 @@ class InteractiveHost:
     def _open_log(self):
         log = self.activity.log_path
         if log is None or not log.exists():
-            self._set_notice("No agent activity logged yet.")
+            self._set_notice(_ui("No agent activity logged yet.", "暂无助手活动日志。"))
             return
         try:
             os.startfile(log)  # Opens in the engineer's default text editor.
         except OSError as exc:
-            self._set_notice(f"Cannot open {log}: {exc}")
+            self._set_notice(_ui(f"Cannot open {log}: {exc}", f"无法打开 {log}：{exc}"))
 
     def _flash_nx(self):
         """Flash NX's taskbar button until NX is in front; never steal focus."""

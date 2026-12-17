@@ -91,16 +91,22 @@ def with_part(part: str | None, summary: str) -> str:
 SHOWN = {"shown": "shown", "tab": "in a tab", "background": "background"}
 
 
-def part_line(row: dict[str, Any]) -> str:
+def part_line(row: dict[str, Any], *, chinese: bool = False) -> str:
     """One "Parts in use" line: ``cover.prt  ·  shown  ·  modified  ·  12:03:04 Extrude``
     (``row``: file, shown, state, and last/at/ok of the last agent step, if any)."""
-    head = f"{row.get('file')}  ·  {SHOWN.get(row.get('shown') or '', row.get('shown'))}"
-    head += f"  ·  {row.get('state')}"
+    shown = row.get("shown")
+    state = row.get("state")
+    if chinese:
+        shown = {"shown": "当前显示", "tab": "在选项卡中", "background": "后台"}.get(str(shown or ""), shown)
+        state = {"modified": "已修改", "saved": "已保存", "new": "新建"}.get(str(state or ""), state)
+    else:
+        shown = SHOWN.get(shown or "", shown)
+    head = f"{row.get('file')}  ·  {shown}  ·  {state}"
     last, at = row.get("last"), row.get("at")
     if not last or not isinstance(at, (int, float)):
         return _clip(head)
     clock = time.strftime("%H:%M:%S", time.localtime(at))
-    failed = "" if row.get("ok", True) else " (failed)"
+    failed = "" if row.get("ok", True) else ("（失败）" if chinese else " (failed)")
     return _clip(f"{head}  ·  {clock} {last}{failed}")
 
 

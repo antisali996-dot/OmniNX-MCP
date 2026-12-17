@@ -643,6 +643,15 @@ def test_panel_unchanged_text_does_not_repaint():
     assert panel.user.UpdateWindow.call_count == 2
 
 
+def test_panel_wm_size_ignores_minimized():
+    panel = _panel()
+    panel._layout = Mock()
+    assert panel._message(3, 0x0005, 1, 0) == 0  # SIZE_MINIMIZED
+    panel._layout.assert_not_called()
+    assert panel._message(3, 0x0005, 0, (320 << 16) | 600) == 0  # SIZE_RESTORED
+    panel._layout.assert_called_once_with(600, 320)
+
+
 def test_panel_update_sets_title_radios_and_card_buttons():
     panel = _panel()
     panel.update("text", "NX MCP — Agent is waiting", "ask", "ask")
